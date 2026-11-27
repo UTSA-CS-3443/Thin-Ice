@@ -24,7 +24,10 @@ package edu.utsa.cs3443.thiniceapplication.model;
 
 import java.io.File;
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Person {
     private String userID;
@@ -33,12 +36,72 @@ public class Person {
     private final String password;
     private ArrayList<Task> tasks;
 
-    public Person(String userID, String name, String username, String password){
+    public Person(String userID, String username, String password, String name){
         this.userID = userID;
-        this.name = name;
         this.username = username;
         this.password = password;
+        this.name = name;
         tasks = new ArrayList<Task>();
+    }
+
+    public static Person logIn(String username, String password){
+        try {
+            File directory = new File("./data/users");
+
+            //make sure it exists
+            if(!directory.exists() || !directory.isDirectory()){
+                throw new IOException("Invalid directory.");
+            }
+
+            //create our list of files
+            File[] files = directory.listFiles();
+
+            //make sure we've got the right directory
+            if(files == null){
+                throw new IOException("No files in directory.");
+            }
+
+            //then look through the files and load the person
+            for (File file : files){
+                Scanner scnr = new Scanner(file);
+                String line = scnr.nextLine();
+                String[] items = line.split(",");
+
+                //find out if the person is real
+                if(items[1].equals(username) && items[2].equals(password)){
+
+                    //small success message for the person
+                    System.out.println("Good news, person exists");
+
+                    //make them real
+                    Person person = person = new Person(items[0], items[1], items[2], items[3]);
+
+                    //add all the tasks. time!
+                    //now we get the tasks
+                    while(scnr.hasNext()){
+                        line = scnr.nextLine();
+                        items = line.split(",");
+
+                        //parsing the date
+                        String dateString = items[2];
+                        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
+                        LocalDate date = LocalDate.parse(dateString, formatter);
+
+                        //adding the task to the person's list
+                        Task task = new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]));
+                        person.addPersonalTask(task);
+                    }
+
+                    return person;
+                }
+            }
+
+        } catch(IOException e){
+            System.out.println("ERROR: " + e.getMessage());
+        }
+
+
+        return null; //this signifies there is no user
     }
 
 
@@ -70,15 +133,6 @@ public class Person {
         return decimalValue;
     }
 
-    public void joinGroup(Group group){
-        group.addMember(this);
-    }
-
-    public void leaveGroup(Group group){
-        if(isMemberOf(group)){
-            group.removeMember(this);
-        }
-    }
 
     public void addPersonalTask(Task task){
         tasks.add(task);
