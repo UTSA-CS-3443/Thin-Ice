@@ -61,7 +61,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                edu.utsa.cs3443.thiniceapplication/edu.utsa.cs3443.thiniceapplication.HelloApplication
+                                edu.utsa.cs3443.thiniceapplication/edu.utsa.cs3443.thiniceapplication.ThinIceApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>

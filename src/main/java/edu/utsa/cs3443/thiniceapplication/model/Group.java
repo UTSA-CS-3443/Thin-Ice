@@ -26,9 +26,13 @@ public class Group {
     }
 
     public void addMember(Person member){
-        if(!member.isMemberOf(this)){
+        if(member == null){
+            members.add(null);
+        }
+        else if(!member.isMemberOf(this)){
             members.add(member);
         }
+
     }
 
     public void removeMember(Person member){
@@ -46,10 +50,29 @@ public class Group {
     }
 
     public double calculateCompletion(){
+        int totalMilestones = milestones.size();
+        if(milestones.size() == 0){
+            return 0;
+        }
+        double totalComplete = 0;
+        for(Task milestone : milestones){
+            if(milestone.isComplete()){
+                totalComplete++;
+            }
+        }
+        return (double) totalComplete/totalMilestones;
+    }
+
+    public double calculateCompletionFromMembers(){
         int totalMembers = members.size();
 
         double aggregateCompletion = 0;
+
         for(Person member : members){
+            //skip any non-existent members
+            if(member == null){
+                continue;
+            }
             aggregateCompletion += member.calculateCompletion();
         }
 

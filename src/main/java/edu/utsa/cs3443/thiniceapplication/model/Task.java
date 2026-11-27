@@ -14,6 +14,7 @@
  */
 package edu.utsa.cs3443.thiniceapplication.model;
 
+import java.time.LocalDate;
 import java.util.Date;
 
 public class Task {
@@ -22,10 +23,10 @@ public class Task {
      */
     private String name;
     private String description;
-    private Date dueDate;
+    private LocalDate dueDate;
     private boolean complete;
 
-    public Task(String name, String description, Date dueDate, boolean complete){
+    public Task(String name, String description, LocalDate dueDate, boolean complete){
         this.name = name;
         this.description = description;
         this.dueDate = dueDate;
@@ -53,7 +54,7 @@ public class Task {
         return this.description;
     }
 
-    public Date getDueDate(){
+    public LocalDate getDueDate(){
         return this.dueDate;
     }
 
@@ -69,7 +70,7 @@ public class Task {
         this.description = description;
     }
 
-    public void setDueDate(Date dueDate){
+    public void setDueDate(LocalDate dueDate){
         this.dueDate = dueDate;
     }
 }
