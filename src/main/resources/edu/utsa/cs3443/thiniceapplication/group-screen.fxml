@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="edu.utsa.cs3443.thiniceapplication.GroupScreenController"
+      spacing="12"
+      prefWidth="900"
+      prefHeight="650"
+      style="-fx-background-color: #F4F6F8;">
+
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Button text="Back to Main Screen"
+            onAction="#backButtonPressed"/>
+
+    <Label fx:id="groupNameLabel"
+           text="Group Name"
+           style="-fx-font-size: 28px; -fx-font-weight: bold;"/>
+
+    <Label fx:id="groupIDLabel"
+           text="Group ID"/>
+
+    <Separator/>
+
+    <Label text="Group Progress"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <ProgressBar fx:id="groupProgressBar"
+                 progress="0"
+                 maxWidth="Infinity"
+                 prefHeight="20"/>
+
+    <Label fx:id="completionLabel"
+           text="0% Complete"/>
+
+    <HBox spacing="20" VBox.vgrow="ALWAYS">
+
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+            <Label text="Group Members"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <ListView fx:id="membersList"
+                      prefHeight="180"
+                      VBox.vgrow="ALWAYS"/>
+
+        </VBox>
+
+        <VBox spacing="10" HBox.hgrow="ALWAYS">
+
+            <Label text="Milestones"
+                   style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+            <ListView fx:id="milestonesList"
+                      prefHeight="180"
+                      VBox.vgrow="ALWAYS"/>
+
+            <HBox spacing="8">
+
+                <Button text="Mark Complete"
+                        onAction="#completeMilestonePressed"/>
+
+                <Button text="Mark Incomplete"
+                        onAction="#incompleteMilestonePressed"/>
+
+                <Button text="Remove"
+                        onAction="#removeMilestonePressed"/>
+
+            </HBox>
+
+        </VBox>
+
+    </HBox>
+
+    <Separator/>
+
+    <Label text="Add New Milestone"
+           style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
+
+    <TextField fx:id="milestoneNameField"
+               promptText="Milestone name"/>
+
+    <TextField fx:id="descriptionField"
+               promptText="Milestone description"/>
+
+    <HBox spacing="10">
+
+        <DatePicker fx:id="dueDatePicker"
+                    promptText="Due date"/>
+
+        <Button text="Add Milestone"
+                onAction="#addMilestonePressed"
+                style="-fx-background-color: #3267B1; -fx-text-fill: white;"/>
+
+    </HBox>
+
+    <Label fx:id="errorLabel"
+           text=""
+           wrapText="true"/>
+
+</VBox>

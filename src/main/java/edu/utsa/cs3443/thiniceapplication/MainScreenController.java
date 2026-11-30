@@ -25,6 +25,9 @@ public class MainScreenController {
 
     //this is going to be the attribute referenced through the other screens
     private static GroupManager manager;
+    public static GroupManager getManager(){
+        return manager;
+    }
 
     @FXML
     private Button createButton;
@@ -189,14 +192,31 @@ public class MainScreenController {
     @FXML
     void goButtonPressed(ActionEvent event) {
         RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
-        for(Group group : manager.getGroups()){
-            if(group.getName().equals(toggled.getText().trim())){ //use the selected toggle to get the current group
-                manager.setCurrentGroup(group);
-                break;
-            }
+
+        if(toggled == null){
+            errorLabel.setText("Please select a group!");
+            return;
         }
 
-        //TODO: Go to the group screen, where that one will load the right assets
+        for(Group group : manager.getGroups()){
+            if(group.getName().equals(toggled.getText().trim())){
+                manager.setCurrentGroup(group);
+
+                try{
+                    FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
+                    Scene scene = new Scene(loader.load(), 800, 550);
+                    Node node = (Node) event.getSource();
+                    Stage stage = (Stage) node.getScene().getWindow();
+                    stage.setTitle("Group Overview");
+                    stage.setScene(scene);
+                    stage.show();
+                }
+                catch(IOException e){
+                    errorLabel.setText("Unable to open group screen.");
+                }
+                return;
+            }
+        }
     }
 
     @FXML
