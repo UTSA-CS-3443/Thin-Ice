@@ -59,6 +59,10 @@ public class CreateAccountController {
             errorLabel.setText("ERROR: One or more fields are empty.");
             return;
         }
+        else if(name.contains(",") || username.contains(",") || password.contains(",")){
+            errorLabel.setText("Fields cannot contain a comma.");
+            return;
+        }
 
         if (groupManager == null) {
             groupManager = new GroupManager();

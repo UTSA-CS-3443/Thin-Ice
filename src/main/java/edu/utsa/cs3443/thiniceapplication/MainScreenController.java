@@ -116,6 +116,9 @@ public class MainScreenController {
         else if(groupName.isEmpty() || groupName == null){
             errorLabel.setText("You need a group name!");
         }
+        else if(groupName.contains(",")){
+            errorLabel.setText("Cannot contain a comma.");
+        }
 
         else{
             //make the new group
