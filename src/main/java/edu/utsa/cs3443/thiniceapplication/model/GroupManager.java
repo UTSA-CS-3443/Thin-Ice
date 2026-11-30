@@ -26,7 +26,7 @@ public class GroupManager {
     public void clearSessionData(){
         this.currentGroup = null;
         this.currentUser = null;
-        this.groups = new ArrayList<Group>();
+        this.groups = null;
     }
 
     public Group loadGroupFromFile(File file){

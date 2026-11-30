@@ -1,11 +1,9 @@
-
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
 import edu.utsa.cs3443.thiniceapplication.model.GroupManager;
 import edu.utsa.cs3443.thiniceapplication.model.Person;
 import edu.utsa.cs3443.thiniceapplication.model.Task;
-
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -53,17 +51,17 @@ public class GroupScreenController {
     private DatePicker dueDatePicker;
 
     @FXML
-    public void initialize() {
-
+    public void initialize(){
+        //get the manager and current group
         manager = MainScreenController.getManager();
 
-        if (manager == null) {
+        if(manager == null){
             return;
         }
 
         group = manager.getCurrentGroup();
 
-        if (group == null) {
+        if(group == null){
             groupNameLabel.setText("No group selected");
             return;
         }
@@ -71,54 +69,34 @@ public class GroupScreenController {
         refreshScreen();
     }
 
-    private void refreshScreen() {
-
+    private void refreshScreen(){
+        //display the group information
         groupNameLabel.setText(group.getName());
-
-        groupIDLabel.setText(
-                "Group ID: " + group.getGroupID()
-        );
+        groupIDLabel.setText("Group ID: " + group.getGroupID());
 
         double completion = group.calculateCompletion();
-
         groupProgressBar.setProgress(completion);
+        completionLabel.setText(String.format("%.2f%% Complete", completion * 100));
 
-        completionLabel.setText(
-                String.format("%.2f%% Complete",
-                        completion * 100)
-        );
-
+        //display the group members
         membersList.getItems().clear();
-
-        for (Person member : group.getMembers()) {
-
-            if (member != null) {
+        for(Person member : group.getMembers()){
+            if(member != null){
                 membersList.getItems().add(member.getName());
             }
         }
 
+        //display the milestones and their status
         milestonesList.getItems().clear();
-
-        for (Task milestone : group.getMilestones()) {
-
-            String status = milestone.isComplete()
-                    ? "Completed"
-                    : "Incomplete";
-
-            milestonesList.getItems().add(
-                    milestone.getName()
-                            + " | Due: "
-                            + milestone.getDueDate()
-                            + " | "
-                            + status
-            );
+        for(Task milestone : group.getMilestones()){
+            String status = milestone.isComplete() ? "Completed" : "Incomplete";
+            milestonesList.getItems().add(milestone.getName() + " | Due: " + milestone.getDueDate() + " | " + status);
         }
     }
 
     @FXML
-    private void addMilestonePressed(ActionEvent event) {
-
-        if (group == null) {
+    private void addMilestonePressed(ActionEvent event){
+        if(group == null){
             return;
         }
 
@@ -126,44 +104,30 @@ public class GroupScreenController {
         String description = descriptionField.getText().trim();
         LocalDate dueDate = dueDatePicker.getValue();
 
-        if (name.isEmpty() || dueDate == null) {
-
-            errorLabel.setText(
-                    "Enter a milestone name and due date."
-            );
-
+        //check that the required fields are filled
+        if(name.isEmpty() || dueDate == null){
+            errorLabel.setText("Enter a milestone name and due date.");
             return;
         }
 
-        if (name.contains(",") || description.contains(",")) {
-
+        //commas interfere with the csv file
+        if(name.contains(",") || description.contains(",")){
             errorLabel.setText("Please do not use commas.");
-
             return;
         }
 
-        Task milestone = new Task(
-                name,
-                description,
-                dueDate,
-                false,
-                group.getGroupID()
-        );
-
+        Task milestone = new Task(name, description, dueDate, false, group.getGroupID());
         group.addMilestone(milestone);
 
-        if (manager.saveDataToFile(group)) {
-
+        //save the milestone and clear the fields
+        if(manager.saveDataToFile(group)){
             milestoneNameField.clear();
             descriptionField.clear();
             dueDatePicker.setValue(null);
-
             errorLabel.setText("Milestone added and saved!");
-
-        } else {
-
+        }
+        else{
             group.removeMilestone(milestone);
-
             errorLabel.setText("Unable to save milestone.");
         }
 
@@ -171,39 +135,31 @@ public class GroupScreenController {
     }
 
     @FXML
-    private void completeMilestonePressed(ActionEvent event) {
-
-        if (group == null) {
+    private void completeMilestonePressed(ActionEvent event){
+        if(group == null){
             return;
         }
 
-        int index = milestonesList
-                .getSelectionModel()
-                .getSelectedIndex();
+        int index = milestonesList.getSelectionModel().getSelectedIndex();
 
-        if (index < 0) {
-
+        if(index < 0){
             errorLabel.setText("Select a milestone first.");
-
             return;
         }
 
         Task milestone = group.getMilestones().get(index);
-
         boolean previousStatus = milestone.isComplete();
 
         group.completeMilestone(milestone);
 
-        if (manager.saveDataToFile(group)) {
-
+        if(manager.saveDataToFile(group)){
             errorLabel.setText("Milestone completed and saved!");
-
-        } else {
-
-            if (!previousStatus) {
+        }
+        else{
+            //restore the previous status if saving fails
+            if(!previousStatus){
                 milestone.markIncomplete();
             }
-
             errorLabel.setText("Unable to save changes.");
         }
 
@@ -211,39 +167,30 @@ public class GroupScreenController {
     }
 
     @FXML
-    private void incompleteMilestonePressed(ActionEvent event) {
-
-        if (group == null) {
+    private void incompleteMilestonePressed(ActionEvent event){
+        if(group == null){
             return;
         }
 
-        int index = milestonesList
-                .getSelectionModel()
-                .getSelectedIndex();
+        int index = milestonesList.getSelectionModel().getSelectedIndex();
 
-        if (index < 0) {
-
+        if(index < 0){
             errorLabel.setText("Select a milestone first.");
-
             return;
         }
 
         Task milestone = group.getMilestones().get(index);
-
         boolean previousStatus = milestone.isComplete();
 
         milestone.markIncomplete();
 
-        if (manager.saveDataToFile(group)) {
-
+        if(manager.saveDataToFile(group)){
             errorLabel.setText("Milestone marked incomplete.");
-
-        } else {
-
-            if (previousStatus) {
+        }
+        else{
+            if(previousStatus){
                 milestone.markComplete();
             }
-
             errorLabel.setText("Unable to save changes.");
         }
 
@@ -251,35 +198,27 @@ public class GroupScreenController {
     }
 
     @FXML
-    private void removeMilestonePressed(ActionEvent event) {
-
-        if (group == null) {
+    private void removeMilestonePressed(ActionEvent event){
+        if(group == null){
             return;
         }
 
-        int index = milestonesList
-                .getSelectionModel()
-                .getSelectedIndex();
+        int index = milestonesList.getSelectionModel().getSelectedIndex();
 
-        if (index < 0) {
-
+        if(index < 0){
             errorLabel.setText("Select a milestone first.");
-
             return;
         }
 
         Task milestone = group.getMilestones().get(index);
-
         group.removeMilestone(milestone);
 
-        if (manager.saveDataToFile(group)) {
-
+        if(manager.saveDataToFile(group)){
             errorLabel.setText("Milestone removed and saved!");
-
-        } else {
-
+        }
+        else{
+            //add the milestone back if saving fails
             group.getMilestones().add(index, milestone);
-
             errorLabel.setText("Unable to save changes.");
         }
 
@@ -287,32 +226,21 @@ public class GroupScreenController {
     }
 
     @FXML
-    private void backButtonPressed(ActionEvent event) {
-
-        try {
-
-            FXMLLoader loader = new FXMLLoader(
-                    ThinIceApplication.class.getResource(
-                            "main-screen.fxml"
-                    )
-            );
-
+    private void backButtonPressed(ActionEvent event){
+        //return to the main screen
+        try{
+            FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("main-screen.fxml"));
             Scene scene = new Scene(loader.load());
 
             Node node = (Node) event.getSource();
-
             Stage stage = (Stage) node.getScene().getWindow();
 
             stage.setTitle("Main Screen");
             stage.setScene(scene);
             stage.show();
-
-        } catch (IOException e) {
-
-            errorLabel.setText(
-                    "Unable to return to main screen."
-            );
-
+        }
+        catch(IOException e){
+            errorLabel.setText("Unable to return to main screen.");
             e.printStackTrace();
         }
     }
