@@ -376,7 +376,7 @@ public class GroupManager {
         LocalDate date = LocalDate.parse(dateString, formatter);
 
         //adding the task to the person's list
-        return new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]));
+        return new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items[4]);
     }
 
     private boolean isUsernameTaken(String username){

@@ -51,11 +51,13 @@ public class Group {
 
     public double calculateCompletion(){
         int totalMilestones = milestones.size();
+        //System.out.println(milestones.size());
         if(milestones.size() == 0){
             return 0;
         }
         double totalComplete = 0;
         for(Task milestone : milestones){
+            //System.out.println(milestone);
             if(milestone.isComplete()){
                 totalComplete++;
             }
@@ -73,14 +75,14 @@ public class Group {
             if(member == null){
                 continue;
             }
-            aggregateCompletion += member.calculateCompletion();
+            aggregateCompletion += member.calculateCompletion(groupID);
         }
 
         return aggregateCompletion/totalMembers;
     }
 
     public double calculateMemberCompletion(Person member){
-        return member.calculateCompletion();
+        return member.calculateCompletion(groupID);
     }
 
     public void removeMilestone(Task milestone){

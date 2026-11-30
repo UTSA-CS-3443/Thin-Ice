@@ -25,11 +25,13 @@ public class Task {
     private String description;
     private LocalDate dueDate;
     private boolean complete;
+    private String groupID;
 
-    public Task(String name, String description, LocalDate dueDate, boolean complete){
+    public Task(String name, String description, LocalDate dueDate, boolean complete, String groupID){
         this.name = name;
         this.description = description;
         this.dueDate = dueDate;
+        this.groupID = groupID;
         this.complete = complete;
     }
 
@@ -43,7 +45,7 @@ public class Task {
 
     @Override
     public String toString(){
-        return name + ": " + description + ", Due " + dueDate + ", " + (complete ? "Complete" : "Incomplete") + "\n";
+        return name + ", " + groupID + ": " + description + ", Due " + dueDate + ", " + (complete ? "Complete" : "Incomplete") + "\n";
     }
 
     public String getName(){
@@ -56,6 +58,10 @@ public class Task {
 
     public LocalDate getDueDate(){
         return this.dueDate;
+    }
+
+    public String getGroupID() {
+        return groupID;
     }
 
     public boolean isComplete(){
@@ -72,5 +78,9 @@ public class Task {
 
     public void setDueDate(LocalDate dueDate){
         this.dueDate = dueDate;
+    }
+
+    public void setGroupID(String groupID) {
+        this.groupID = groupID;
     }
 }
