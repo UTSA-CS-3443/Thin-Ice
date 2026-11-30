@@ -21,6 +21,9 @@ public class LoginController {
     private Button loginButton;
 
     @FXML
+    private Button createAccountButton;
+
+    @FXML
     private PasswordField passwordField;
 
     @FXML
@@ -75,6 +78,24 @@ public class LoginController {
             }
         }
 
+    }
+    // Switch to create account screen
+    @FXML
+    public void createAccountButtonPressed(ActionEvent event) {
+        try {
+            // Get current window
+            Node node = (Node) event.getSource();
+            Stage stage = (Stage) node.getScene().getWindow();
+
+            // Load and show new screen
+            FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("create-account.fxml"));
+            Scene scene = new Scene(fxmlLoader.load(), 800, 500);
+            stage.setTitle("Create Account");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
     }
 
     public static void setCurrentUser(Person user){

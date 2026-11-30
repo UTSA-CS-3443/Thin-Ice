@@ -11,12 +11,13 @@
     <padding>
         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
     </padding>
-   <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
-      <children>
-         <TextField fx:id="userField" promptText="Enter username..." />
-         <PasswordField fx:id="passwordField" promptText="Enter password..." />
-         <Label fx:id="errorLabel" />
-      </children>
-   </VBox>
+    <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="20.0">
+        <children>
+            <TextField fx:id="userField" promptText="Enter username..." />
+            <PasswordField fx:id="passwordField" promptText="Enter password..." />
+            <Label fx:id="errorLabel" />
+        </children>
+    </VBox>
     <Button fx:id="loginButton" onAction="#loginButtonPressed" text="Log In" />
+    <Button fx:id="createAccountButton" onAction="#createAccountButtonPressed" text="Create Account"/>
 </VBox>
