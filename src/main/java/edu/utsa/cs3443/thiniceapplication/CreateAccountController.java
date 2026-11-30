@@ -47,7 +47,7 @@ public class CreateAccountController {
         }
     }
 
-    // Register user and go back to login
+    // Register user and go straight to main screen
     @FXML
     public void createAccountButtonPressed(ActionEvent event) {
         String name = nameTextField.getText().trim();
@@ -70,9 +70,10 @@ public class CreateAccountController {
             groupManager.registerNewUser(username, password);
             if (groupManager.getCurrentUser() != null) {
                 groupManager.getCurrentUser().setName(name);
+                groupManager.setCurrentUser(groupManager.getCurrentUser()); // only if GroupManager has setCurrentUser(...)
+                LoginController.setCurrentUser(groupManager.getCurrentUser());
             }
-            LoginController.setCurrentUser(groupManager.getCurrentUser());
-            switchScene(event, "login-screen.fxml", "Log In");
+            switchScene(event, "main-screen.fxml", "Thin Ice");
         } catch (Exception e) {
             errorLabel.setText("ERROR: " + e.getMessage());
         }
