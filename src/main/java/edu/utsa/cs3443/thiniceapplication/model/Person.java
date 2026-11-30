@@ -27,6 +27,7 @@ import java.io.IOException;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
+import java.util.Random;
 import java.util.Scanner;
 
 public class Person {
@@ -192,8 +193,15 @@ public class Person {
     //NOTE HI: I'm not sure if this should go in another
     public void generateUserID(){
         String uID = "u";
-        for(int i = 1; i <= 6; i++){
-            uID += (int)(Math.random()*10);
+        //randomly generate a series of 3 characters and 3 numbers
+        Random random = new Random();
+        for(int i = 0; i < 3; i++){
+            char newChar = (char)('A' + random.nextInt(26));
+            uID += newChar;
+        }
+        for(int i = 0; i < 3; i++){
+            int newInt = (random.nextInt(10));
+            uID += newInt;
         }
         //TODO: check to make sure the userID doesn't exist, if it does try again
         this.userID = uID;
