@@ -88,7 +88,7 @@ public class Person {
                         LocalDate date = LocalDate.parse(dateString, formatter);
 
                         //adding the task to the person's list
-                        Task task = new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]));
+                        Task task = new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items[4]);
                         person.addPersonalTask(task);
                     }
 
@@ -118,13 +118,16 @@ public class Person {
         task.markComplete();
     }
 
-    public double calculateCompletion(){
-        int totalTasks = tasks.size();
+    public double calculateCompletion(String groupID){
+        int totalTasks = 0;
         int completeTasks = 0;
 
         for(Task task : tasks){
-            if(task.isComplete()){
-                completeTasks++;
+            if(task.getGroupID().trim().equals(groupID)){ //check the group we are assessing is right
+                totalTasks++; //increment total tasks for that group
+                if(task.isComplete()){
+                    completeTasks++; //increment total complete tasks
+                }
             }
         }
 
