@@ -296,7 +296,7 @@ public class GroupManager {
         return new Group(gID, name);
     }
     //helper IO methods for saving person and group data
-    private void saveDataToFile(Person person){
+    public void saveDataToFile(Person person){
         try{
             String filePath = "./data/users/" + person.getUserID() + ".csv";
             File file = new File(filePath);
