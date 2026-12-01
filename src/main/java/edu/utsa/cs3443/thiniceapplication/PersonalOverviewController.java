@@ -354,12 +354,12 @@ public class PersonalOverviewController {
     public void backButtonPressed(ActionEvent event) {
         try {
             //if there is no group at all to go to, then return
-            if(groupManager.getGroups() == null){
+            if(groupManager.getGroups() == null || groupManager.getGroups().isEmpty()){
                 statusLabel.setText("No group to return to. Join one.");
                 return;
             }
             //send the user to the first group if there is no group
-            if(groupManager.getCurrentGroup() == null){
+            if(groupManager.getCurrentGroup() == null && groupManager.getGroups() != null){
                 groupManager.setCurrentGroup(groupManager.getGroups().get(0));
             }
             FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
