@@ -54,13 +54,17 @@ public class CreateAccountController {
         String username = usernameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
 
-        // Stop if any box is blank
+        // Stop if any box is blank, contains commas, or has a bad length
         if (name.isEmpty() || username.isEmpty() || password.isEmpty()) {
             errorLabel.setText("ERROR: One or more fields are empty.");
             return;
         }
+        else if(password.length() < 6){
+            errorLabel.setText("ERROR: Insufficient password length. Should be 6 or more characters.");
+            return;
+        }
         else if(name.contains(",") || username.contains(",") || password.contains(",")){
-            errorLabel.setText("Fields cannot contain a comma.");
+            errorLabel.setText("ERROR: Fields cannot contain a comma.");
             return;
         }
 
@@ -71,12 +75,14 @@ public class CreateAccountController {
 
         try {
             // Create account file and set name if entered
-            groupManager.registerNewUser(username, password);
+            groupManager.registerNewUser(username, password, name);
             if (groupManager.getCurrentUser() != null) {
                 groupManager.getCurrentUser().setName(name);
             }
+
+
             LoginController.setCurrentUser(groupManager.getCurrentUser());
-            switchScene(event, "login-screen.fxml", "Log In");
+            switchScene(event, "main-screen.fxml", "Log In", 800, 500);
         } catch (Exception e) {
             errorLabel.setText("ERROR: " + e.getMessage());
         }
@@ -85,17 +91,17 @@ public class CreateAccountController {
     // Return to login screen without creating account
     @FXML
     public void backButtonPressed(ActionEvent event) {
-        switchScene(event, "login-screen.fxml", "Log In");
+        switchScene(event, "login-screen.fxml", "Log In", 376, 432);
     }
 
     // Switch active JavaFX scene
-    private void switchScene(ActionEvent event, String fxmlFile, String title) {
+    private void switchScene(ActionEvent event, String fxmlFile, String title, double width, double height) {
         try {
             Node node = (Node) event.getSource();
             Stage stage = (Stage) node.getScene().getWindow();
 
             FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource(fxmlFile));
-            Scene scene = new Scene(fxmlLoader.load(), 800, 500);
+            Scene scene = new Scene(fxmlLoader.load(), width, height);
 
             stage.setTitle(title);
             stage.setScene(scene);

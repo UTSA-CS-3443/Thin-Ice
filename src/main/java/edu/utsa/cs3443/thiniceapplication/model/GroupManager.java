@@ -253,13 +253,12 @@ public class GroupManager {
     }
 
     //this exception handling will need to be caught when registering a user
-    public void registerNewUser(String username, String password) throws Exception{
+    public void registerNewUser(String username, String password, String name) throws Exception{
         //this will need to check if the person exists in the files
         if(isUsernameTaken(username)){
             throw new Exception("Username taken");
         }
-        //default new person will have their username as their name
-        Person newUser = new Person(null, username, password, username);
+        Person newUser = new Person(null, username, password, name);
         newUser.generateUserID();
 
         //create the new file based on these details
@@ -360,11 +359,17 @@ public class GroupManager {
             if(group.getMembers().get(i) == null) {
                 continue;
             }
-            //keeping it all consistent
-            if(!members.isEmpty()) members += ",";
             members += (group.getMembers().get(i).getUserID());
+
+            //keeping it all consistent
+            if(i == group.getMembers().size() - 1){
+                members += "\n";
+            }
+            else{
+                members += ",";
+            }
         }
-        return group.getGroupID()+"," + group.getName() + "\n" + members + "\n";
+        return group.getGroupID()+"," + group.getName() + "\n" + members;
     }
 
     private Task createTaskFromLine(String line){

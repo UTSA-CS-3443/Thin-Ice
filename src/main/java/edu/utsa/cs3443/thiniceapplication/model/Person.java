@@ -132,6 +132,8 @@ public class Person {
             }
         }
 
+        if(totalTasks == 0) return 0;
+
         double decimalValue = (double)completeTasks/totalTasks;
 
         return decimalValue;

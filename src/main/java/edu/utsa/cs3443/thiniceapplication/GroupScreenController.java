@@ -7,13 +7,21 @@ import edu.utsa.cs3443.thiniceapplication.model.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.VBox;
+import javafx.scene.shape.Line;
+import javafx.scene.text.Font;
+import javafx.scene.text.FontWeight;
 import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.Comparator;
 
 public class GroupScreenController {
 
@@ -22,6 +30,18 @@ public class GroupScreenController {
 
     @FXML
     private Label groupNameLabel;
+
+    @FXML
+    private Button logOutButton;
+
+    @FXML
+    private VBox memberVBox;
+
+    @FXML
+    private Button personalOverviewButton;
+
+    @FXML
+    private ScrollPane memberPane;
 
     @FXML
     private Label groupIDLabel;
@@ -35,8 +55,8 @@ public class GroupScreenController {
     @FXML
     private ProgressBar groupProgressBar;
 
-    @FXML
-    private ListView<String> membersList;
+    /*@FXML
+    private ListView<String> membersList; */
 
     @FXML
     private ListView<String> milestonesList;
@@ -69,6 +89,30 @@ public class GroupScreenController {
         refreshScreen();
     }
 
+    //group member display
+    private VBox createGroupMemberDisplay(String name, double percentage){
+        VBox grid = new VBox();
+        grid.setSpacing(7);
+        grid.setPadding(new Insets(5));
+
+        String per = String.format("%.2f" , percentage*100) + "% Complete";
+
+        //add the progress bars
+        //the rest of the children
+        ProgressBar bar = new ProgressBar(percentage);
+        bar.setPrefWidth(200);
+        bar.setStyle("-fx-accent: #d2b4db");
+        Label label = new Label(per);
+        Label nameLabel = new Label(name);
+        nameLabel.setFont(Font.font("System", FontWeight.BOLD, 12));
+        grid.getChildren().add(nameLabel);
+        grid.getChildren().add(bar);
+        grid.getChildren().add(label);
+
+
+        return grid;
+    }
+
     private void refreshScreen(){
         //display the group information
         groupNameLabel.setText(group.getName());
@@ -78,16 +122,19 @@ public class GroupScreenController {
         groupProgressBar.setProgress(completion);
         completionLabel.setText(String.format("%.2f%% Complete", completion * 100));
 
-        //display the group members
-        membersList.getItems().clear();
+        //display the group members and their percentages
+        VBox hold = new VBox();
         for(Person member : group.getMembers()){
             if(member != null){
-                membersList.getItems().add(member.getName());
+                hold.getChildren().add(createGroupMemberDisplay(member.getName(), member.calculateCompletion(group.getGroupID())));
+                hold.getChildren().add(new Separator());
             }
         }
+        memberPane.setContent(hold);
 
         //display the milestones and their status
         milestonesList.getItems().clear();
+        group.getMilestones().sort(Comparator.comparing(Task::getDueDate));
         for(Task milestone : group.getMilestones()){
             String status = milestone.isComplete() ? "Completed" : "Incomplete";
             milestonesList.getItems().add(milestone.getName() + " | Due: " + milestone.getDueDate() + " | " + status);
@@ -243,5 +290,33 @@ public class GroupScreenController {
             errorLabel.setText("Unable to return to main screen.");
             e.printStackTrace();
         }
+    }
+
+    @FXML
+    public void personalOverviewPressed(ActionEvent event) {
+        //open the personal overview
+    }
+
+    @FXML
+    void logOutPressed(ActionEvent event) {
+        //clear all session data
+        LoginController.setCurrentUser(null);
+        manager.clearSessionData();
+
+        //send the user to main-screen.fxml
+        Node node = (Node) event.getSource();
+        Stage stage = (Stage) node.getScene().getWindow();
+
+        FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("login-screen.fxml"));
+        Scene scene = null;
+        try {
+            scene = new Scene(fxmlLoader.load(), 376, 432);
+        } catch (IOException e) {
+            throw new RuntimeException(e);
+        }
+
+        stage.setTitle("Log In");
+        stage.setScene(scene);
+        stage.show();
     }
 }

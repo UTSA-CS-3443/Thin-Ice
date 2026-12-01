@@ -10,11 +10,16 @@ import javafx.geometry.Insets;
 import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.control.*;
+import javafx.scene.control.Button;
+import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
+import javafx.scene.layout.Background;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.awt.*;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -25,9 +30,9 @@ public class MainScreenController {
 
     //this is going to be the attribute referenced through the other screens
     private static GroupManager manager;
-    public static GroupManager getManager(){
-        return manager;
-    }
+
+    @FXML
+    private Label mainErrorLabel;
 
     @FXML
     private Button createButton;
@@ -87,6 +92,8 @@ public class MainScreenController {
     //create the vbox cards
     private VBox createUniformLayout(String name, double percentage){
         VBox grid = new VBox();
+        grid.setStyle("-fx-background-color: white; -fx-border-color: grey; -fx-border-width: 0.5; -fx-background-radius: 15; -fx-border-radius: 15");
+
         grid.setSpacing(10);
         grid.setPadding(new Insets(20));
 
@@ -95,6 +102,7 @@ public class MainScreenController {
         //add the progress bars and stuff
         //radiobuttons to check which is selected and go to it
         RadioButton button = new RadioButton(name);
+        button.setStyle("-fx-font-weight: bold;-fx-text-fill: #3f204a");
         //TODO: Color format it
         grid.getChildren().add(button);
         button.setToggleGroup(toggleGroup);
@@ -102,7 +110,7 @@ public class MainScreenController {
         //the rest of the children
         ProgressBar bar = new ProgressBar(percentage);
         Label label = new Label(per);
-        //TODO: Color format it
+        bar.setStyle("-fx-accent: #d2b4db");
         grid.getChildren().add(bar);
         grid.getChildren().add(label);
 
@@ -155,7 +163,21 @@ public class MainScreenController {
                 System.out.println("Failed to make new group: " + e.getMessage());
             }
 
-            //TODO: go to that group's screen
+            manager.setCurrentGroup(group);
+
+            try{
+                FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
+                Scene scene = new Scene(loader.load(), 800, 500);
+                Node node = (Node) event.getSource();
+                Stage stage = (Stage) node.getScene().getWindow();
+                stage.setTitle("Group Overview");
+                stage.setScene(scene);
+                stage.show();
+            }
+            catch(IOException e){
+                mainErrorLabel.setText("Unable to open group screen.");
+                System.out.println(e.getMessage());
+            }
         }
     }
 
@@ -184,7 +206,22 @@ public class MainScreenController {
             //add to the screen
             groupsDisplay.getChildren().add(0, createUniformLayout(group.getName(), group.calculateCompletion()));
 
-            //TODO: go to that group's screen
+            //then we send the user to that group
+            manager.setCurrentGroup(group);
+
+            try{
+                FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
+                Scene scene = new Scene(loader.load(), 800, 500);
+                Node node = (Node) event.getSource();
+                Stage stage = (Stage) node.getScene().getWindow();
+                stage.setTitle("Group Overview");
+                stage.setScene(scene);
+                stage.show();
+            }
+            catch(IOException e){
+                mainErrorLabel.setText("Unable to open group screen.");
+                System.out.println(e.getMessage());
+            }
         }
 
     }
@@ -194,7 +231,7 @@ public class MainScreenController {
         RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
 
         if(toggled == null){
-            errorLabel.setText("Please select a group!");
+            mainErrorLabel.setText("Please select a group!");
             return;
         }
 
@@ -204,7 +241,7 @@ public class MainScreenController {
 
                 try{
                     FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
-                    Scene scene = new Scene(loader.load(), 800, 550);
+                    Scene scene = new Scene(loader.load(), 800, 500);
                     Node node = (Node) event.getSource();
                     Stage stage = (Stage) node.getScene().getWindow();
                     stage.setTitle("Group Overview");
@@ -212,7 +249,8 @@ public class MainScreenController {
                     stage.show();
                 }
                 catch(IOException e){
-                    errorLabel.setText("Unable to open group screen.");
+                    mainErrorLabel.setText("Unable to open group screen.");
+                    System.out.println(e.getMessage());
                 }
                 return;
             }
@@ -220,7 +258,7 @@ public class MainScreenController {
     }
 
     @FXML
-    void logOutPressed(ActionEvent event) {
+    public void logOutPressed(ActionEvent event) {
         //clear all session data
         LoginController.setCurrentUser(null);
         manager.clearSessionData();
@@ -232,7 +270,7 @@ public class MainScreenController {
         FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("login-screen.fxml"));
         Scene scene = null;
         try {
-            scene = new Scene(fxmlLoader.load(), 372, 400.0);
+            scene = new Scene(fxmlLoader.load(), 376, 432);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
@@ -245,6 +283,10 @@ public class MainScreenController {
     @FXML
     void personalOverviewPressed(ActionEvent event) {
         //open the personal overview
+    }
+
+    public static GroupManager getManager(){
+        return manager;
     }
 
 }
