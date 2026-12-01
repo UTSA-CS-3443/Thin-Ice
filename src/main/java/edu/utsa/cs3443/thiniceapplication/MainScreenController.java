@@ -117,16 +117,18 @@ public class MainScreenController {
         bar.setStyle("-fx-accent: #d2b4db");
         Label nextMilestone = null;
         for(Group group : manager.getGroups()) {
-            if (group.getName().equals(name)) {
+            if (group.getName().equals(name) && group.getNextMilestone() != null) {
                 String mile = "Up next: " + group.getNextMilestone().getName();
                 nextMilestone = new Label (mile);
+                nextMilestone.setStyle("-fx-font-size: 10px");
+                break;
             }
         }
 
         grid.getChildren().add(bar);
         grid.getChildren().add(label);
         label.setStyle("-fx-font-weight: bold");
-        nextMilestone.setStyle("-fx-font-size: 10px");
+
         if(nextMilestone != null) grid.getChildren().add(nextMilestone);
         else grid.getChildren().add(new Label("No new milestones."));
 
@@ -253,10 +255,14 @@ public class MainScreenController {
         String groupNameToLeave = toggled.getText().trim();
 
         //leave the group and save the data
+        Group groupToLeave = null;
         for(Group group : manager.getGroups()) {
             if (group.getName().equals(groupNameToLeave)) {
-                manager.removeMemberFromGroup(group, manager.getCurrentUser());
+                groupToLeave = group;
             }
+        }
+        if(groupToLeave != null){
+            manager.removeMemberFromGroup(groupToLeave, manager.getCurrentUser());
         }
 
         //remove it visually from the screen

@@ -25,7 +25,7 @@
          </children>
       </VBox>
         <Label layoutX="147.0" layoutY="78.0" text="Create Account" textFill="#986ac9" />
-      <VBox alignment="CENTER" layoutX="82.0" layoutY="108.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="216.0" prefWidth="213.0" spacing="15.0">
+      <VBox alignment="CENTER" layoutX="82.0" layoutY="108.0" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="208.0" prefWidth="213.0" spacing="15.0">
          <children>
               <!-- Name input -->
               <TextField fx:id="nameTextField" promptText="Enter name..." />
@@ -38,7 +38,7 @@
               <!-- Return to login screen -->
               <Button fx:id="backButton" onAction="#backButtonPressed" style="-fx-background-color: #f9f2ff;" text="Back to Log In" textFill="#3d44c3" />
               <!-- Error message text -->
-              <Label fx:id="errorLabel" />
+              <Label fx:id="errorLabel" textFill="#800202" />
          </children>
       </VBox>
       <ImageView fitHeight="81.0" fitWidth="73.0" layoutX="22.0" layoutY="236.0" pickOnBounds="true" preserveRatio="true" style="-fx-opacity: 70;">
