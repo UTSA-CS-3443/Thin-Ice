@@ -18,6 +18,7 @@ import javafx.util.StringConverter;
 
 import java.io.IOException;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.Comparator;
 
 public class PersonalOverviewController {
@@ -26,7 +27,7 @@ public class PersonalOverviewController {
     private Person currentUser;
 
     @FXML
-    private ListView<Task> taskCheckList;
+    private TabPane taskTabPane;
 
     @FXML
     private Label nameLabel;
@@ -35,10 +36,19 @@ public class PersonalOverviewController {
     private Label usernameLabel;
 
     @FXML
-    private Label percentageLabel;
+    private Label groupProgressTitleLabel;
 
     @FXML
-    private ProgressBar completionPercentage;
+    private Label groupPercentageLabel;
+
+    @FXML
+    private ProgressBar groupCompletionPercentage;
+
+    @FXML
+    private Label totalPercentageLabel;
+
+    @FXML
+    private ProgressBar totalCompletionPercentage;
 
     @FXML
     private TextField editUsernameTextField;
@@ -62,6 +72,9 @@ public class PersonalOverviewController {
     private Button addTaskButton;
 
     @FXML
+    private Button deleteTaskButton;
+
+    @FXML
     private Button backButton;
 
     @FXML
@@ -83,8 +96,77 @@ public class PersonalOverviewController {
             return;
         }
 
+        // Update progress bars and titles whenever the user switches tabs
+        if (taskTabPane != null) {
+            taskTabPane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -> {
+                updateCompletionProgress();
+            });
+        }
+
+        refreshDisplay();
+    }
+
+    private void refreshDisplay() {
+        nameLabel.setText(currentUser.getName());
+        usernameLabel.setText("@" + currentUser.getUsername());
+
+        // Load all groups the user belongs to
+        groupManager.findAllUserGroups();
+
+        // Remember currently selected tab name if possible
+        Tab previouslySelectedTab = taskTabPane.getSelectionModel().getSelectedItem();
+        String selectedTabName = (previouslySelectedTab != null) ? previouslySelectedTab.getText() : null;
+
+        taskTabPane.getTabs().clear();
+
+        // 1. Add General / Personal tab for tasks with no groupID
+        ArrayList<Task> generalTasks = new ArrayList<>();
+        for (Task task : currentUser.getTasks()) {
+            if (task.getGroupID() == null || task.getGroupID().trim().isEmpty()) {
+                generalTasks.add(task);
+            }
+        }
+        Tab generalTab = createGroupTaskTab("General", generalTasks, null);
+        taskTabPane.getTabs().add(generalTab);
+
+        // 2. Add a tab for each group the user is in
+        if (groupManager.getGroups() != null) {
+            for (Group group : groupManager.getGroups()) {
+                ArrayList<Task> groupTasks = new ArrayList<>();
+                for (Task task : currentUser.getTasks()) {
+                    if (task.getGroupID() != null && task.getGroupID().trim().equals(group.getGroupID().trim())) {
+                        groupTasks.add(task);
+                    }
+                }
+                Tab groupTab = createGroupTaskTab(group.getName(), groupTasks, group);
+                taskTabPane.getTabs().add(groupTab);
+            }
+        }
+
+        // Restore previously selected tab if it still exists
+        if (selectedTabName != null) {
+            for (Tab tab : taskTabPane.getTabs()) {
+                if (tab.getText().equals(selectedTabName)) {
+                    taskTabPane.getSelectionModel().select(tab);
+                    break;
+                }
+            }
+        }
+
+        updateCompletionProgress();
+    }
+
+    private Tab createGroupTaskTab(String tabTitle, ArrayList<Task> tasks, Group group) {
+        ListView<Task> listView = new ListView<>();
+        listView.setPrefHeight(290);
+        listView.setPrefWidth(310);
+
+        // Sort tasks by due date
+        tasks.sort(Comparator.comparing(Task::getDueDate, Comparator.nullsLast(Comparator.naturalOrder())));
+        listView.getItems().setAll(tasks);
+
         // Configure CheckBoxListCell so checking/unchecking updates the Task and saves to file
-        taskCheckList.setCellFactory(CheckBoxListCell.forListView(task -> {
+        listView.setCellFactory(CheckBoxListCell.forListView(task -> {
             BooleanProperty selected = new SimpleBooleanProperty(task.isComplete());
             selected.addListener((obs, wasSelected, isNowSelected) -> {
                 if (isNowSelected) {
@@ -110,35 +192,53 @@ public class PersonalOverviewController {
             }
         }));
 
-        refreshDisplay();
-    }
-
-    private void refreshDisplay() {
-        nameLabel.setText(currentUser.getName());
-        usernameLabel.setText("@" + currentUser.getUsername());
-
-        // Sort and display tasks
-        currentUser.getTasks().sort(Comparator.comparing(Task::getDueDate));
-        taskCheckList.getItems().setAll(currentUser.getTasks());
-
-        updateCompletionProgress();
+        Tab tab = new Tab(tabTitle, listView);
+        tab.setClosable(false);
+        tab.setUserData(group); // Store group reference directly for precise progress tracking
+        return tab;
     }
 
     private void updateCompletionProgress() {
-        double ratio = 0.0;
-        Group currentGroup = groupManager.getCurrentGroup();
+        ArrayList<Task> allTasks = currentUser.getTasks();
 
-        // Use group-specific completion if in a group, otherwise overall personal task completion
-        if (currentGroup != null) {
-            ratio = currentUser.calculateCompletion(currentGroup.getGroupID());
-        } else if (!currentUser.getTasks().isEmpty()) {
-            long completed = currentUser.getTasks().stream().filter(Task::isComplete).count();
-            ratio = (double) completed / currentUser.getTasks().size();
+        // 1. Update Total Progress (all tasks across all groups)
+        double totalRatio = 0.0;
+        if (allTasks != null && !allTasks.isEmpty()) {
+            long completed = allTasks.stream().filter(Task::isComplete).count();
+            totalRatio = (double) completed / allTasks.size();
+        }
+        int totalPercent = (int) Math.round(totalRatio * 100);
+        totalCompletionPercentage.setProgress(totalRatio);
+        totalPercentageLabel.setText(totalPercent + "%");
+
+        // 2. Update Group/Tab Progress and dynamically set the title label to the group's name
+        double groupRatio = 0.0;
+        Tab selectedTab = taskTabPane.getSelectionModel().getSelectedItem();
+
+        if (selectedTab != null && selectedTab.getUserData() instanceof Group) {
+            Group targetGroup = (Group) selectedTab.getUserData();
+            // Dynamically set title to match the tab name (e.g., "Math Club Progress")
+            groupProgressTitleLabel.setText(selectedTab.getText() + " Progress");
+            groupRatio = currentUser.calculateCompletion(targetGroup.getGroupID());
+        } else {
+            // General tab completion
+            groupProgressTitleLabel.setText("General Progress");
+            if (allTasks != null) {
+                long generalTotal = allTasks.stream()
+                        .filter(t -> t.getGroupID() == null || t.getGroupID().trim().isEmpty())
+                        .count();
+                long generalCompleted = allTasks.stream()
+                        .filter(t -> (t.getGroupID() == null || t.getGroupID().trim().isEmpty()) && t.isComplete())
+                        .count();
+                if (generalTotal > 0) {
+                    groupRatio = (double) generalCompleted / generalTotal;
+                }
+            }
         }
 
-        int wholePercent = (int) Math.round(ratio * 100);
-        completionPercentage.setProgress(ratio);
-        percentageLabel.setText(wholePercent + "% Complete");
+        int groupPercent = (int) Math.round(groupRatio * 100);
+        groupCompletionPercentage.setProgress(groupRatio);
+        groupPercentageLabel.setText(groupPercent + "%");
     }
 
     @FXML
@@ -153,7 +253,6 @@ public class PersonalOverviewController {
             return;
         }
 
-        // Prevent commas that would break CSV parsing
         if (newName.contains(",") || newUsername.contains(",")) {
             statusLabel.setText("Please do not use commas.");
             return;
@@ -194,9 +293,13 @@ public class PersonalOverviewController {
             return;
         }
 
-        String groupID = (groupManager.getCurrentGroup() != null)
-                ? groupManager.getCurrentGroup().getGroupID()
-                : "";
+        // Determine groupID based on whichever tab is currently selected
+        String groupID = "";
+        Tab selectedTab = taskTabPane.getSelectionModel().getSelectedItem();
+        if (selectedTab != null && selectedTab.getUserData() instanceof Group) {
+            Group selectedGroup = (Group) selectedTab.getUserData();
+            groupID = selectedGroup.getGroupID();
+        }
 
         Task newTask = new Task(title, description, selectedDate, false, groupID);
         currentUser.addPersonalTask(newTask);
@@ -208,6 +311,28 @@ public class PersonalOverviewController {
         statusLabel.setText("Task added!");
 
         refreshDisplay();
+    }
+
+    @FXML
+    public void deleteTaskPressed() {
+        if (currentUser == null) return;
+
+        Tab selectedTab = taskTabPane.getSelectionModel().getSelectedItem();
+        if (selectedTab == null) return;
+
+        ListView<Task> activeListView = (ListView<Task>) selectedTab.getContent();
+        Task selectedTask = activeListView.getSelectionModel().getSelectedItem();
+
+        if (selectedTask == null) {
+            statusLabel.setText("Select a task from the list to delete.");
+            return;
+        }
+
+        currentUser.getTasks().remove(selectedTask);
+        groupManager.saveDataToFile(currentUser);
+
+        refreshDisplay();
+        statusLabel.setText("Task deleted!");
     }
 
     @FXML

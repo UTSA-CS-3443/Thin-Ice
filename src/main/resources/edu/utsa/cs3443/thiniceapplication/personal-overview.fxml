@@ -7,11 +7,13 @@
 <?import javafx.scene.control.ListView?>
 <?import javafx.scene.control.ProgressBar?>
 <?import javafx.scene.control.Separator?>
+<?import javafx.scene.control.TabPane?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
@@ -49,25 +51,54 @@
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <children>
-                <Label style="-fx-font-size: 18px; -fx-font-weight: bold;" text="Personal Task Progress" textFill="#641372" />
-                <ProgressBar fx:id="completionPercentage" maxWidth="Infinity" prefHeight="16.0" progress="0.0" style="-fx-accent: #8f7099;" />
-                <Label fx:id="percentageLabel" text="0% Complete" textFill="#641372" />
+                <!-- Dual Progress Bars Side-by-Side -->
+                <HBox spacing="20.0">
+                    <children>
+                        <!-- Left Bar: Selected Group / Tab Progress -->
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label fx:id="groupProgressTitleLabel" style="-fx-font-size: 14px; -fx-font-weight: bold;" text="This Group Progress" textFill="#641372" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="groupPercentageLabel" style="-fx-font-size: 12px; -fx-font-weight: bold;" text="0%" textFill="#41114a" />
+                                    </children>
+                                </HBox>
+                                <ProgressBar fx:id="groupCompletionPercentage" maxWidth="Infinity" prefHeight="16.0" progress="0.0" style="-fx-accent: #8f7099;" />
+                            </children>
+                        </VBox>
+
+                        <!-- Right Bar: Overall Total Progress -->
+                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                            <children>
+                                <HBox alignment="CENTER_LEFT">
+                                    <children>
+                                        <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Total Progress" textFill="#641372" />
+                                        <Region HBox.hgrow="ALWAYS" />
+                                        <Label fx:id="totalPercentageLabel" style="-fx-font-size: 12px; -fx-font-weight: bold;" text="0%" textFill="#41114a" />
+                                    </children>
+                                </HBox>
+                                <ProgressBar fx:id="totalCompletionPercentage" maxWidth="Infinity" prefHeight="16.0" progress="0.0" style="-fx-accent: #641372;" />
+                            </children>
+                        </VBox>
+                    </children>
+                </HBox>
                 <Separator />
 
                 <HBox prefHeight="355.0" prefWidth="586.0" spacing="20.0">
                     <children>
-                        <!-- Left Column: Personal Task Checklist -->
+                        <!-- Left Column: TabPane for Group Tasks -->
                         <VBox prefHeight="355.0" prefWidth="310.0" spacing="8.0">
                             <children>
                                 <Label style="-fx-font-size: 16px; -fx-font-weight: bold;" text="My Tasks Checklist" textFill="#641372" />
-                                <ListView fx:id="taskCheckList" prefHeight="290.0" prefWidth="310.0" VBox.vgrow="ALWAYS" />
+                                <TabPane fx:id="taskTabPane" prefHeight="290.0" prefWidth="310.0" tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS" />
                                 <Label style="-fx-font-size: 11px;" text="Check or uncheck a box to update completion." textFill="#641372" />
                             </children>
                         </VBox>
 
                         <Separator orientation="VERTICAL" prefHeight="200.0" />
 
-                        <!-- Right Column: Add Task & Edit Profile -->
+                        <!-- Right Column: Add Task, Delete Task & Edit Profile -->
                         <VBox prefHeight="355.0" prefWidth="245.0" spacing="10.0">
                             <children>
                                 <Label style="-fx-font-size: 14px; -fx-font-weight: bold;" text="Add New Task" textFill="#641372" />
@@ -75,6 +106,7 @@
                                 <TextField fx:id="newTaskDescriptionField" promptText="Task description" />
                                 <DatePicker fx:id="dueDate" maxWidth="Infinity" promptText="Due date" />
                                 <Button fx:id="addTaskButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#addTaskPressed" style="-fx-background-color: #8f7099; -fx-text-fill: white;" text="Add Task" />
+                                <Button fx:id="deleteTaskButton" maxWidth="Infinity" mnemonicParsing="false" onAction="#deleteTaskPressed" style="-fx-background-color: #a8516e; -fx-text-fill: white;" text="Delete Selected Task" />
 
                                 <Separator />
 
