@@ -91,7 +91,7 @@ public class CreateAccountController {
     // Return to login screen without creating account
     @FXML
     public void backButtonPressed(ActionEvent event) {
-        switchScene(event, "login-screen.fxml", "Log In", 376, 432);
+        switchScene(event, "login-screen.fxml", "Log In", 376, 281);
     }
 
     // Switch active JavaFX scene

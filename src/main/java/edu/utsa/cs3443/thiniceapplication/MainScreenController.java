@@ -314,7 +314,7 @@ public class MainScreenController {
         FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("login-screen.fxml"));
         Scene scene = null;
         try {
-            scene = new Scene(fxmlLoader.load(), 376, 432);
+            scene = new Scene(fxmlLoader.load(), 376, 281);
         } catch (IOException e) {
             throw new RuntimeException(e);
         }

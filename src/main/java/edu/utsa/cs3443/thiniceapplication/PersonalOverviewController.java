@@ -404,7 +404,7 @@ public class PersonalOverviewController {
 
         try {
             FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("login-screen.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 376, 432);
+            Scene scene = new Scene(fxmlLoader.load(), 376, 281);
 
             Node node = (Node) event.getSource();
             Stage stage = (Stage) node.getScene().getWindow();
