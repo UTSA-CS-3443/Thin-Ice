@@ -78,6 +78,9 @@ public class PersonalOverviewController {
     private Button backButton;
 
     @FXML
+    private Button mainScreenButton;
+
+    @FXML
     private Button logOutButton;
 
     @FXML
@@ -356,6 +359,24 @@ public class PersonalOverviewController {
             stage.show();
         } catch (IOException e) {
             statusLabel.setText("Unable to return to group screen.");
+            e.printStackTrace();
+        }
+    }
+
+    @FXML
+    public void mainScreenButtonPressed(ActionEvent event) {
+        try {
+            FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("main-screen.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            Node node = (Node) event.getSource();
+            Stage stage = (Stage) node.getScene().getWindow();
+
+            stage.setTitle("Main Screen");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            statusLabel.setText("Unable to open main screen.");
             e.printStackTrace();
         }
     }
