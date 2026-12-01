@@ -294,7 +294,20 @@ public class GroupScreenController {
 
     @FXML
     public void personalOverviewPressed(ActionEvent event) {
-        //open the personal overview
+        try {
+            FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("personal-overview.fxml"));
+            Scene scene = new Scene(loader.load());
+
+            Node node = (Node) event.getSource();
+            Stage stage = (Stage) node.getScene().getWindow();
+
+            stage.setTitle("Personal Overview");
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            errorLabel.setText("Unable to open personal overview.");
+            e.printStackTrace();
+        }
     }
 
     @FXML
