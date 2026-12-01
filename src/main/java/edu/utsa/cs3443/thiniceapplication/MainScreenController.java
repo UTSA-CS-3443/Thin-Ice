@@ -97,6 +97,7 @@ public class MainScreenController {
         grid.setStyle("-fx-background-color: white; -fx-border-color: grey; -fx-border-width: 0.5; -fx-background-radius: 15; -fx-border-radius: 15");
 
         grid.setSpacing(10);
+        grid.setMaxWidth(200);
         grid.setPadding(new Insets(20));
 
         String per = String.format("%.2f" , percentage*100) + "% Complete";
@@ -105,16 +106,36 @@ public class MainScreenController {
         //radiobuttons to check which is selected and go to it
         RadioButton button = new RadioButton(name);
         button.setStyle("-fx-font-weight: bold;-fx-text-fill: #3f204a");
-        //TODO: Color format it
         grid.getChildren().add(button);
         button.setToggleGroup(toggleGroup);
 
+
         //the rest of the children
         ProgressBar bar = new ProgressBar(percentage);
+        bar.setPrefWidth(150);
         Label label = new Label(per);
         bar.setStyle("-fx-accent: #d2b4db");
+        Label nextMilestone = null;
+        for(Group group : manager.getGroups()) {
+            if (group.getName().equals(name)) {
+                String mile = "Up next: " + group.getNextMilestone().getName();
+                nextMilestone = new Label (mile);
+            }
+        }
+        /*Label yourCompletion = null;
+        for(Group group : manager.getGroups()){
+            if(group.getName().equals(name)){
+                String completion = String.format("Your completion: %.2f" , manager.getCurrentUser().calculateCompletion(group.getGroupID())*100) + "%";
+                yourCompletion = new Label(completion);
+            }
+        }*/
+
         grid.getChildren().add(bar);
         grid.getChildren().add(label);
+        label.setStyle("-fx-font-weight: bold");
+        nextMilestone.setStyle("-fx-font-size: 10px");
+        if(nextMilestone != null) grid.getChildren().add(nextMilestone);
+        else grid.getChildren().add(new Label("No new milestones."));
 
         return grid;
     }

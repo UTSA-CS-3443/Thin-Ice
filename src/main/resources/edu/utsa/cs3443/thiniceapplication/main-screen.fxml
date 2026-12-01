@@ -48,7 +48,7 @@
             <Insets bottom="30.0" top="30.0" />
          </padding>
       </VBox>
-      <TilePane fx:id="groupsDisplay" hgap="10.0" layoutX="185.0" layoutY="8.0" prefHeight="428.0" prefWidth="603.0" vgap="10.0">
+      <TilePane fx:id="groupsDisplay" hgap="10.0" layoutX="185.0" layoutY="64.0" prefHeight="372.0" prefWidth="603.0" vgap="10.0">
          <children>
             <VBox alignment="CENTER" prefHeight="118.0" prefWidth="174.0" spacing="10.0" style="-fx-background-color: white; -fx-background-radius: 15; -fx-border-color: grey; -fx-border-width: 0.5; -fx-border-radius: 15;">
                <children>
@@ -108,5 +108,10 @@
             <Label fx:id="mainErrorLabel" textFill="#940606" />
          </children>
       </VBox>
+      <Label layoutX="416.0" layoutY="23.0" minHeight="-Infinity" prefHeight="34.0" prefWidth="119.0" text="Your Groups" textAlignment="CENTER" textFill="#3f204a">
+         <font>
+            <Font name="System Bold" size="20.0" />
+         </font>
+      </Label>
    </children>
 </AnchorPane>

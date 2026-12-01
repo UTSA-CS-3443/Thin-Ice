@@ -94,7 +94,7 @@
                
                                         <Button onAction="#incompleteMilestonePressed" style="-fx-background-color: #8f7099;" text="Mark Incomplete" textFill="WHITE" />
                
-                                        <Button onAction="#removeMilestonePressed" style="-fx-background-color: #8f7099;" text="Remove" textFill="WHITE" />
+                                        <Button onAction="#removeMilestonePressed" style="-fx-background-color: #a8516e;" text="Remove" textFill="WHITE" />
                
                                     </HBox>
                
