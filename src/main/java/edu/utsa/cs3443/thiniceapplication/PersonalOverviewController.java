@@ -99,6 +99,8 @@ public class PersonalOverviewController {
             return;
         }
 
+
+
         // Update progress bars and titles whenever the user switches tabs
         if (taskTabPane != null) {
             taskTabPane.getSelectionModel().selectedItemProperty().addListener((obs, oldTab, newTab) -> {
@@ -147,6 +149,9 @@ public class PersonalOverviewController {
                 //automatically selects the tab of the group you come from (if you came from a group)
                 if(groupManager.getCurrentGroup() != null && groupManager.getCurrentGroup().getName().equals(groupTab.getText())){
                     taskTabPane.getSelectionModel().select(groupTab);
+                }
+                else{
+                    taskTabPane.getSelectionModel().select(0);
                 }
             }
         }
@@ -348,9 +353,14 @@ public class PersonalOverviewController {
     @FXML
     public void backButtonPressed(ActionEvent event) {
         try {
-            if(groupManager.getCurrentGroup() == null || groupManager.getGroups() == null){
+            //if there is no group at all to go to, then return
+            if(groupManager.getGroups() == null){
                 statusLabel.setText("No group to return to. Join one.");
                 return;
+            }
+            //send the user to the first group if there is no group
+            if(groupManager.getCurrentGroup() == null){
+                groupManager.setCurrentGroup(groupManager.getGroups().get(0));
             }
             FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
             Scene scene = new Scene(loader.load(), 800, 500);
