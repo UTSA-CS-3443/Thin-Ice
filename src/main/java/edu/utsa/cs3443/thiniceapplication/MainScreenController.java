@@ -59,6 +59,9 @@ public class MainScreenController {
     private Label errorLabel;
 
     @FXML
+    private Button leaveGroupButton;
+
+    @FXML
     private Button personalOverviewButton;
 
     @FXML
@@ -207,6 +210,7 @@ public class MainScreenController {
             //add to the screen
             groupsDisplay.getChildren().add(0, createUniformLayout(group.getName(), group.calculateCompletion()));
 
+
             //then we send the user to that group
             manager.setCurrentGroup(group);
 
@@ -228,7 +232,32 @@ public class MainScreenController {
     }
 
     @FXML
-    void goButtonPressed(ActionEvent event) {
+    public void leaveButtonPressed(ActionEvent event) {
+        RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
+
+        if(toggled == null){
+            mainErrorLabel.setText("Please select a group!");
+            return;
+        }
+
+        //leave the group and save the data
+        for(Group group : manager.getGroups()) {
+            if (group.getName().equals(toggled.getText().trim())) {
+                manager.removeMemberFromGroup(group, manager.getCurrentUser());
+            }
+        }
+
+        //remove it from the screen
+
+
+
+        mainErrorLabel.setText("Successful removal.");
+
+
+    }
+
+    @FXML
+    public void goButtonPressed(ActionEvent event) {
         RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
 
         if(toggled == null){

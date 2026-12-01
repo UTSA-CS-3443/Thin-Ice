@@ -99,7 +99,12 @@
       </ImageView>
       <VBox alignment="CENTER" layoutX="318.0" layoutY="435.0" prefHeight="56.0" prefWidth="314.0" spacing="5.0">
          <children>
-            <Button fx:id="goButton" mnemonicParsing="false" onAction="#goButtonPressed" style="-fx-background-color: #8f7099;" text="Go To Group" textFill="WHITE" />
+            <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="20.0">
+               <children>
+                  <Button fx:id="goButton" mnemonicParsing="false" onAction="#goButtonPressed" style="-fx-background-color: #8f7099;" text="Go To Group" textFill="WHITE" />
+                  <Button fx:id="leaveGroupButton" mnemonicParsing="false" onAction="#leaveButtonPressed" style="-fx-background-color: #a8516e;" text="Leave Group" textFill="WHITE" />
+               </children>
+            </HBox>
             <Label fx:id="mainErrorLabel" textFill="#940606" />
          </children>
       </VBox>

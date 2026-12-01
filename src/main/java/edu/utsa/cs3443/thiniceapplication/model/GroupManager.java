@@ -176,6 +176,20 @@ public class GroupManager {
         saveDataToFile(group);
     }
 
+    //method to remove a member and save the data back to a file
+    public void removeMemberFromGroup(Group group, Person member){
+        group.removeMember(member);
+
+        //remove tasks associated with the group member
+        for(Task task : member.getTasks()){
+            if(task.getGroupID().trim().equals(group.getGroupID())){
+                member.getTasks().remove(task);
+            }
+        }
+        saveDataToFile(group);
+        saveDataToFile(member);
+    }
+
     public boolean doesGroupExist(String gID){
         //get the desired filename
         gID = gID.trim();

@@ -348,13 +348,17 @@ public class PersonalOverviewController {
     @FXML
     public void backButtonPressed(ActionEvent event) {
         try {
+            if(groupManager.getCurrentGroup() == null || groupManager.getGroups() == null){
+                statusLabel.setText("No group to return to. Join one.");
+                return;
+            }
             FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("group-screen.fxml"));
-            Scene scene = new Scene(loader.load());
+            Scene scene = new Scene(loader.load(), 800, 500);
 
             Node node = (Node) event.getSource();
             Stage stage = (Stage) node.getScene().getWindow();
 
-            stage.setTitle("Group Screen");
+            stage.setTitle("Group Overview");
             stage.setScene(scene);
             stage.show();
         } catch (IOException e) {
@@ -367,7 +371,7 @@ public class PersonalOverviewController {
     public void mainScreenButtonPressed(ActionEvent event) {
         try {
             FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("main-screen.fxml"));
-            Scene scene = new Scene(loader.load());
+            Scene scene = new Scene(loader.load(), 800, 500);
 
             Node node = (Node) event.getSource();
             Stage stage = (Stage) node.getScene().getWindow();
