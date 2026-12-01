@@ -84,8 +84,6 @@ public class MainScreenController {
 
         toggleGroup = new ToggleGroup();
 
-
-
         //create each vbox per group and put it at the front of the display
         for(Group group : manager.getGroups()){
             groupsDisplay.getChildren().add(0, createUniformLayout(group.getName(), group.calculateCompletion()));
@@ -117,7 +115,6 @@ public class MainScreenController {
         bar.setStyle("-fx-accent: #d2b4db");
         grid.getChildren().add(bar);
         grid.getChildren().add(label);
-
 
         return grid;
     }
@@ -210,7 +207,6 @@ public class MainScreenController {
             //add to the screen
             groupsDisplay.getChildren().add(0, createUniformLayout(group.getName(), group.calculateCompletion()));
 
-
             //then we send the user to that group
             manager.setCurrentGroup(group);
 
@@ -240,20 +236,38 @@ public class MainScreenController {
             return;
         }
 
+        String groupNameToLeave = toggled.getText().trim();
+
         //leave the group and save the data
         for(Group group : manager.getGroups()) {
-            if (group.getName().equals(toggled.getText().trim())) {
+            if (group.getName().equals(groupNameToLeave)) {
                 manager.removeMemberFromGroup(group, manager.getCurrentUser());
             }
         }
 
-        //remove it from the screen
+        //remove it visually from the screen
+        Node cardToRemove = null;
+        for (Node node : groupsDisplay.getChildren()) {
+            if (node instanceof VBox) {
+                VBox card = (VBox) node;
+                if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof RadioButton) {
+                    RadioButton rb = (RadioButton) card.getChildren().get(0);
+                    if (rb.getText().equals(groupNameToLeave)) {
+                        cardToRemove = card;
+                        break;
+                    }
+                }
+            }
+        }
 
+        if (cardToRemove != null) {
+            groupsDisplay.getChildren().remove(cardToRemove);
+        }
 
+        toggleGroup.selectToggle(null);
+        manager.findAllUserGroups();
 
         mainErrorLabel.setText("Successful removal.");
-
-
     }
 
     @FXML
