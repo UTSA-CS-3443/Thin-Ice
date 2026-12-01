@@ -122,13 +122,6 @@ public class MainScreenController {
                 nextMilestone = new Label (mile);
             }
         }
-        /*Label yourCompletion = null;
-        for(Group group : manager.getGroups()){
-            if(group.getName().equals(name)){
-                String completion = String.format("Your completion: %.2f" , manager.getCurrentUser().calculateCompletion(group.getGroupID())*100) + "%";
-                yourCompletion = new Label(completion);
-            }
-        }*/
 
         grid.getChildren().add(bar);
         grid.getChildren().add(label);

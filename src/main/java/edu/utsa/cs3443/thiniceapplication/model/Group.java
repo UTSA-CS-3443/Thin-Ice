@@ -57,7 +57,8 @@ public class Group {
         //search for closest, next due task
         Task mostRecentTask = milestones.get(0);
         for(Task task : milestones){
-            if(task.getDueDate().isBefore(mostRecentTask.getDueDate()) && !task.isComplete()){
+            if(!task.isComplete()) mostRecentTask = task;
+            if(task.getDueDate().isBefore(mostRecentTask.getDueDate())){
                 mostRecentTask = task;
             }
         }
