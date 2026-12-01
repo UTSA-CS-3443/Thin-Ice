@@ -12,6 +12,8 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
@@ -28,6 +30,11 @@
                 <Label fx:id="usernameLabel" text="\@username" textFill="#641372" />
                 <Separator prefWidth="200.0" />
                 <Button fx:id="backButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#backButtonPressed" prefHeight="24.0" prefWidth="115.0" text="Group Page">
+                    <font>
+                        <Font name="Microsoft YaHei Light" size="10.0" />
+                    </font>
+                </Button>
+                <Button fx:id="mainScreenButton" minHeight="-Infinity" minWidth="-Infinity" mnemonicParsing="false" onAction="#mainScreenButtonPressed" prefHeight="24.0" prefWidth="115.0" text="Main Screen">
                     <font>
                         <Font name="Microsoft YaHei Light" size="10.0" />
                     </font>
@@ -51,11 +58,15 @@
                 <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
             </padding>
             <children>
-                <!-- Dual Progress Bars Side-by-Side -->
-                <HBox spacing="20.0">
+                <!-- Locked 50/50 Width Progress Bars via GridPane -->
+                <GridPane hgap="20.0">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="50.0" />
+                        <ColumnConstraints percentWidth="50.0" />
+                    </columnConstraints>
                     <children>
                         <!-- Left Bar: Selected Group / Tab Progress -->
-                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                        <VBox spacing="5.0" GridPane.columnIndex="0">
                             <children>
                                 <HBox alignment="CENTER_LEFT">
                                     <children>
@@ -69,7 +80,7 @@
                         </VBox>
 
                         <!-- Right Bar: Overall Total Progress -->
-                        <VBox spacing="5.0" HBox.hgrow="ALWAYS">
+                        <VBox spacing="5.0" GridPane.columnIndex="1">
                             <children>
                                 <HBox alignment="CENTER_LEFT">
                                     <children>
@@ -82,7 +93,7 @@
                             </children>
                         </VBox>
                     </children>
-                </HBox>
+                </GridPane>
                 <Separator />
 
                 <HBox prefHeight="355.0" prefWidth="586.0" spacing="20.0">
