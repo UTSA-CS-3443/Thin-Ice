@@ -140,8 +140,14 @@ public class PersonalOverviewController {
                 }
                 Tab groupTab = createGroupTaskTab(group.getName(), groupTasks, group);
                 taskTabPane.getTabs().add(groupTab);
+
+                //automatically selects the tab of the group you come from (if you came from a group)
+                if(groupManager.getCurrentGroup() != null && groupManager.getCurrentGroup().getName().equals(groupTab.getText())){
+                    taskTabPane.getSelectionModel().select(groupTab);
+                }
             }
         }
+
 
         // Restore previously selected tab if it still exists
         if (selectedTabName != null) {
@@ -220,6 +226,7 @@ public class PersonalOverviewController {
             // Dynamically set title to match the tab name (e.g., "Math Club Progress")
             groupProgressTitleLabel.setText(selectedTab.getText() + " Progress");
             groupRatio = currentUser.calculateCompletion(targetGroup.getGroupID());
+            groupManager.setCurrentGroup(targetGroup); //set the current group to the selected tab
         } else {
             // General tab completion
             groupProgressTitleLabel.setText("General Progress");

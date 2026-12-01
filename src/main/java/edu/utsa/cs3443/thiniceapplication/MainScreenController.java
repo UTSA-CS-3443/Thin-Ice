@@ -76,6 +76,7 @@ public class MainScreenController {
         //obtain the manager and find all the appropriate user groups
         manager = LoginController.getManager();
         manager.findAllUserGroups();
+        manager.setCurrentGroup(null);
         userLabel.setText(manager.getCurrentUser().getName());
 
         toggleGroup = new ToggleGroup();
@@ -282,7 +283,19 @@ public class MainScreenController {
 
     @FXML
     void personalOverviewPressed(ActionEvent event) {
-        //open the personal overview
+        try{
+            FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("personal-overview.fxml"));
+            Scene scene = new Scene(loader.load(), 800, 500);
+            Node node = (Node) event.getSource();
+            Stage stage = (Stage) node.getScene().getWindow();
+            stage.setTitle("Personal Overview");
+            stage.setScene(scene);
+            stage.show();
+        }
+        catch(IOException e){
+            mainErrorLabel.setText("Unable to open personal screen.");
+            System.out.println(e.getMessage());
+        }
     }
 
     public static GroupManager getManager(){
