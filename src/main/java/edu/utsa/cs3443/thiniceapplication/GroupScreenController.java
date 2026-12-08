@@ -1,3 +1,4 @@
+
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
@@ -24,6 +25,13 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
+/**
+ * Controls the Group Screen of the Thin Ice application.
+ * Displays group information, member progress, and milestones.
+ * Handles user actions related to managing group milestones.
+ *
+ * @author Lyssa
+ */
 public class GroupScreenController {
 
     private GroupManager manager;
@@ -71,6 +79,10 @@ public class GroupScreenController {
     @FXML
     private DatePicker dueDatePicker;
 
+    /**
+     * Initializes the Group Screen by getting the current manager
+     * and selected group, then displaying the group information.
+     */
     @FXML
     public void initialize(){
         //get the manager and current group
@@ -90,7 +102,14 @@ public class GroupScreenController {
         refreshScreen();
     }
 
-    //group member display
+    /**
+     * Creates a display for a group member, including their name
+     * and current completion percentage.
+     *
+     * @param name the member's name
+     * @param percentage the member's completion percentage
+     * @return a VBox containing the member's information
+     */
     private VBox createGroupMemberDisplay(String name, double percentage){
         VBox grid = new VBox();
         grid.setSpacing(7);
@@ -114,6 +133,10 @@ public class GroupScreenController {
         return grid;
     }
 
+    /**
+     * Refreshes the screen with the current group information,
+     * member completion percentages, and milestone statuses.
+     */
     private void refreshScreen(){
         //display the group information
         groupNameLabel.setText(group.getName());
@@ -142,6 +165,12 @@ public class GroupScreenController {
         }
     }
 
+    /**
+     * Handles adding a new milestone when the add button is pressed.
+     * Checks the entered information and asks GroupManager to save it.
+     *
+     * @param event the button press event
+     */
     @FXML
     private void addMilestonePressed(ActionEvent event){
         if(group == null){
@@ -181,6 +210,12 @@ public class GroupScreenController {
         refreshScreen();
     }
 
+    /**
+     * Handles marking the selected milestone as completed.
+     * Displays a message depending on whether the changes were saved.
+     *
+     * @param event the button press event
+     */
     @FXML
     private void completeMilestonePressed(ActionEvent event){
         if(group == null){
@@ -212,6 +247,11 @@ public class GroupScreenController {
         refreshScreen();
     }
 
+    /**
+     * Handles changing the selected milestone back to incomplete.
+     *
+     * @param event the button press event
+     */
     @FXML
     private void incompleteMilestonePressed(ActionEvent event){
         if(group == null){
@@ -242,6 +282,12 @@ public class GroupScreenController {
         refreshScreen();
     }
 
+    /**
+     * Handles removing the selected milestone from the group.
+     * Restores the milestone if saving the removal fails.
+     *
+     * @param event the button press event
+     */
     @FXML
     private void removeMilestonePressed(ActionEvent event){
         if(group == null){
@@ -269,6 +315,11 @@ public class GroupScreenController {
         refreshScreen();
     }
 
+    /**
+     * Returns the user to the Main Screen.
+     *
+     * @param event the button press event
+     */
     @FXML
     private void backButtonPressed(ActionEvent event){
         //return to the main screen
@@ -289,6 +340,11 @@ public class GroupScreenController {
         }
     }
 
+    /**
+     * Opens the Personal Overview screen.
+     *
+     * @param event the button press event
+     */
     @FXML
     public void personalOverviewPressed(ActionEvent event) {
         try {
@@ -307,6 +363,11 @@ public class GroupScreenController {
         }
     }
 
+    /**
+     * Logs the current user out and opens the login screen.
+     *
+     * @param event the button press event
+     */
     @FXML
     public void logOutPressed(ActionEvent event) {
         //clear all session data
