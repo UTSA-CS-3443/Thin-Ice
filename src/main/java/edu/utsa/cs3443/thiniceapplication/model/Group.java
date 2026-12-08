@@ -118,6 +118,9 @@ public class Group {
                 mostRecentTask = task;
             }
         }
+        //if the next upcoming task is complete, that means there are no incomplete tasks
+        // and it should instead be null
+        if(mostRecentTask.isComplete()) { mostRecentTask = null; }
         return mostRecentTask;
     }
 
