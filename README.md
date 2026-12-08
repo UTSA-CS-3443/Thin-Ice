@@ -25,7 +25,7 @@ All non-log-in pages provide a log-out feature from which the user can return to
 - Recommended to run on a desktop
 
 #### Installation and Set-Up
-1. Clone the GitHub Repository in your desired location
+1. Clone the GitHub Repository in your desired location using
    ```git clone <repository-url>```
 2. Open the project within a project folder in IntelliJ IDEA
 3. Go to *File -> Project Structure -> Project* and under the *SDK* directive, you may either: Select JDK 21 (or higher) from already existing configurations, select *Add JDK from Disk* and chose the path in which your JDK configuration is loaded, or select *Download JDK* to install the latest version.
