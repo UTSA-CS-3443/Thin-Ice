@@ -1,3 +1,10 @@
+/**
+ * Represents a user in the application with profile credentials, personal tasks,
+ * login loading, group membership checks, and user ID generation.
+ *
+ * @authors Becca, Milena
+ */
+
 package edu.utsa.cs3443.thiniceapplication.model;
 
 import java.io.File;
@@ -8,10 +15,6 @@ import java.util.ArrayList;
 import java.util.Random;
 import java.util.Scanner;
 
-/**
- * Represents a user in the application with profile credentials, personal tasks,
- * login loading, group membership checks, and user ID generation.
- */
 public class Person {
     private String userID;
     private String name;

@@ -1,3 +1,10 @@
+/**
+ * Controls the personal overview screen for viewing and managing the current
+ * user's profile, tasks by tab, completion progress, and navigation.
+ *
+ * @authors Milena, Becca
+ */
+
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
@@ -21,10 +28,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-/**
- * Controls the personal overview screen for viewing and managing the current
- * user's profile, tasks by tab, completion progress, and navigation.
- */
 public class PersonalOverviewController {
 
     private GroupManager groupManager;

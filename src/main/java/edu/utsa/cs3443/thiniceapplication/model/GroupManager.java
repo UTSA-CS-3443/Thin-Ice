@@ -2,7 +2,7 @@
  *Manages user and group state, CSV persistence, group membership, and
  * personal/group tasks for the Thin Ice application.
  *
- * @author Becca, Arlyssia
+ * @authors Becca, Arlyssia
  */
 package edu.utsa.cs3443.thiniceapplication.model;
 

@@ -2,7 +2,7 @@
  ** Controller for the main screen of the Thin Ice application, managing group
  *  creation, joining, leaving, navigation, and session logout.
  *
- * @author Becca, Arlyssia, Milena
+ * @authors Becca, Arlyssia, Milena
  */
 
 package edu.utsa.cs3443.thiniceapplication;
