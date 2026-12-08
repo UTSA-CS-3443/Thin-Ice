@@ -28,8 +28,8 @@ All non-log-in pages provide a log-out feature from which the user can return to
 1. Clone the GitHub Repository in your desired location
    ```git clone <repository-url>```
 2. Open the project within a project folder in IntelliJ IDEA
-3. Sync dependencies by navigating to the right-hand vertical bar, selecting the blue *m*, and then clicking the reload button in the upper left-hand corner of the newly-opened pane. Maven should automatically load the required dependencies as outlined in the *pom.xml* file.
-4. Go to *File -> Project Structure -> Project* and under the *SDK* directive, you may either: Select JDK 21 (or higher) from already existing configurations, select *Add JDK from Disk* and chose the path in which your JDK configuration is loaded, or select *Download JDK* to install the latest version.
+3. Go to *File -> Project Structure -> Project* and under the *SDK* directive, you may either: Select JDK 21 (or higher) from already existing configurations, select *Add JDK from Disk* and chose the path in which your JDK configuration is loaded, or select *Download JDK* to install the latest version.
+4. Sync dependencies by navigating to the right-hand vertical bar, selecting the blue *m*, and then clicking the reload button in the upper left-hand corner of the newly-opened pane. Maven should automatically load the required dependencies as outlined in the *pom.xml* file.
 5. From *Run -> Edit Configurations*, in the second field titled *Main class*, select the class *Launcher*. If successful, the play button should light up green regardless of which class you are currently looking at.
 
 #### To Run
