@@ -1,3 +1,8 @@
+/**
+ *
+ * @author Becca, Arlyssia, Milena
+ */
+
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
@@ -17,11 +22,11 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 import java.io.File;
-import java.io.FileWriter;
 import java.io.IOException;
 
 public class MainScreenController {
 
+    //attributes
     //this is going to be the attribute referenced through the other screens
     private static GroupManager manager;
 
@@ -59,15 +64,15 @@ public class MainScreenController {
     private Button personalOverviewButton;
 
     @FXML
-    private Accordion groups;
-
-    @FXML
     private TilePane groupsDisplay;
 
     //toggle group to have only one option selected at a time
     @FXML
     private ToggleGroup toggleGroup;
 
+    /**
+     *
+     */
     @FXML
     public void initialize(){
         //obtain the manager and find all the appropriate user groups
@@ -86,6 +91,15 @@ public class MainScreenController {
     }
 
     //create the vbox cards
+
+    /**
+     * Create a card for each group the current user is a part of,
+     * including a radio button so the user can navigate to the group
+     *
+     * @param name, the name of the group
+     * @param percentage, the calculated percentage completion
+     * @return VBox, the group's card
+     */
     private VBox createUniformLayout(String name, double percentage){
         VBox grid = new VBox();
         grid.setStyle("-fx-background-color: white; -fx-border-color: grey; -fx-border-width: 0.5; -fx-background-radius: 15; -fx-border-radius: 15");
@@ -150,7 +164,7 @@ public class MainScreenController {
 
         else{
             //make the new group
-            Group group = manager.makeNewGroupID(groupName);
+            Group group = manager.makeNewGroup(groupName);
             manager.addGroup(group);
             group.addMember(manager.getCurrentUser());
             //group leader defaults to the creator (Aka current user)
@@ -166,7 +180,7 @@ public class MainScreenController {
                     //add it to the front of the display, it starts at zero
                     groupsDisplay.getChildren().add(0, createUniformLayout(groupName, 0));
 
-                    manager.createNewGroup(groupFile, group);
+                    manager.createNewGroupInFiles(groupFile, group);
 
                 }
                 else{
@@ -196,9 +210,8 @@ public class MainScreenController {
         }
     }
 
-
     @FXML
-    void joinButtonPressed(ActionEvent event) {
+    public void joinButtonPressed(ActionEvent event) {
         String gID = groupIDTextField.getText().trim();
 
         //small error handling
@@ -343,7 +356,7 @@ public class MainScreenController {
     }
 
     @FXML
-    void personalOverviewPressed(ActionEvent event) {
+    public void personalOverviewPressed(ActionEvent event) {
         try{
             FXMLLoader loader = new FXMLLoader(ThinIceApplication.class.getResource("personal-overview.fxml"));
             Scene scene = new Scene(loader.load(), 800, 500);
@@ -359,8 +372,5 @@ public class MainScreenController {
         }
     }
 
-    public static GroupManager getManager(){
-        return manager;
-    }
 
 }

@@ -12,7 +12,7 @@ public class ThinIceApplication extends Application {
     public void start(Stage stage) throws IOException {
         FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("login-screen.fxml"));
         Scene scene = new Scene(fxmlLoader.load(), 376, 281);
-        stage.setTitle("Hello!");
+        stage.setTitle("Log In");
         stage.setScene(scene);
         stage.show();
     }

@@ -74,7 +74,7 @@ public class GroupScreenController {
     @FXML
     public void initialize(){
         //get the manager and current group
-        manager = MainScreenController.getManager();
+        manager = LoginController.getManager();
 
         if(manager == null){
             return;
@@ -308,7 +308,7 @@ public class GroupScreenController {
     }
 
     @FXML
-    void logOutPressed(ActionEvent event) {
+    public void logOutPressed(ActionEvent event) {
         //clear all session data
         LoginController.setCurrentUser(null);
         manager.clearSessionData();

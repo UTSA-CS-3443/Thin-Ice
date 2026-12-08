@@ -88,7 +88,7 @@ public class PersonalOverviewController {
 
     @FXML
     public void initialize() {
-        groupManager = MainScreenController.getManager();
+        groupManager = LoginController.getManager();
         if (groupManager == null) {
             return;
         }

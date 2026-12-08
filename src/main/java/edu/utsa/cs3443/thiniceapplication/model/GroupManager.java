@@ -1,3 +1,8 @@
+/**
+ *
+ *
+ * @author Becca, Arlyssia
+ */
 package edu.utsa.cs3443.thiniceapplication.model;
 
 import java.io.File;
@@ -338,7 +343,7 @@ public class GroupManager {
     }
 
 
-    public Group makeNewGroupID(String name) {
+    public Group makeNewGroup(String name) {
         String gID = "g";
 
         //randomly generate a series of 3 characters and 3 numbers
@@ -355,7 +360,7 @@ public class GroupManager {
         return new Group(gID, name);
     }
 
-    public void createNewGroup(File groupFile, Group group) throws IOException{
+    public void createNewGroupInFiles(File groupFile, Group group) throws IOException{
         FileWriter fw = new FileWriter(groupFile);
         fw.write(convertGroupToLines(group));
         fw.close();
