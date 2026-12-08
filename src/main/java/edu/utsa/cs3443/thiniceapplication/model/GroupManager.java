@@ -1,10 +1,8 @@
 package edu.utsa.cs3443.thiniceapplication.model;
 
-import javax.swing.*;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.sql.Array;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -71,9 +69,7 @@ public class GroupManager {
     public Person findUser(String uID){
         uID = uID.trim();
 
-        //TODO: if the user is the current person, return the current person (something not right)
         if(currentUser != null && uID.equals(currentUser.getUserID())){
-            System.out.println("Found current user");
             return currentUser;
 
         }
@@ -107,7 +103,7 @@ public class GroupManager {
 
                     //make them real
                     Person person = new Person(items[0], items[1], items[2], items[3]);
-                    System.out.println("Found different user.");
+
                     //add all the tasks. time!
                     //now we get the tasks
                     while (scnr.hasNextLine()) {
@@ -346,7 +342,7 @@ public class GroupManager {
     }
 
 
-    public Group makeNewGroup(String name) {
+    public Group makeNewGroupID(String name) {
         String gID = "g";
 
         //randomly generate a series of 3 characters and 3 numbers
@@ -362,6 +358,13 @@ public class GroupManager {
 
         return new Group(gID, name);
     }
+
+    public void createNewGroup(File groupFile, Group group) throws IOException{
+        FileWriter fw = new FileWriter(groupFile);
+        fw.write(convertGroupToLines(group));
+        fw.close();
+    }
+
     //helper IO methods for saving person and group data
     private void saveDataToFile(Person person){
         try{

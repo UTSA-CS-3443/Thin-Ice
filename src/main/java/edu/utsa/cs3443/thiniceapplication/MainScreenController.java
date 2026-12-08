@@ -2,7 +2,6 @@ package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
 import edu.utsa.cs3443.thiniceapplication.model.GroupManager;
-import edu.utsa.cs3443.thiniceapplication.model.Task;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -13,18 +12,13 @@ import javafx.scene.control.*;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextField;
-import javafx.scene.layout.Background;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.TilePane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
-import java.awt.*;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.sql.Array;
-import java.util.ArrayList;
 
 public class MainScreenController {
 
@@ -156,7 +150,7 @@ public class MainScreenController {
 
         else{
             //make the new group
-            Group group = manager.makeNewGroup(groupName);
+            Group group = manager.makeNewGroupID(groupName);
             manager.addGroup(group);
             group.addMember(manager.getCurrentUser());
             //group leader defaults to the creator (Aka current user)
@@ -172,9 +166,7 @@ public class MainScreenController {
                     //add it to the front of the display, it starts at zero
                     groupsDisplay.getChildren().add(0, createUniformLayout(groupName, 0));
 
-                    FileWriter fw = new FileWriter(groupFile);
-                    fw.write(manager.convertGroupToLines(group));
-                    fw.close();
+                    manager.createNewGroup(groupFile, group);
 
                 }
                 else{

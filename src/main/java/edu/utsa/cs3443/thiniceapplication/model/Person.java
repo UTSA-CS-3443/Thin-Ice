@@ -71,9 +71,6 @@ public class Person {
                 //find out if the person is real
                 if(items[1].equals(username) && items[2].equals(password)){
 
-                    //small success message for the person
-                    System.out.println("Good news, person exists");
-
                     //make them real
                     Person person = person = new Person(items[0], items[1], items[2], items[3]);
 
