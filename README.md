@@ -43,6 +43,7 @@ Note: If you would like to join a group but do not have the group ID, look at th
 
 
 ## Known Issues
-There is a small chance that a group or user ID that is generated may not be unique, which may cause some exceptions or logical errors related to file creation and writing that might interfere with the smoothness of the user experience. However, due to format of these IDs (the character 'g' or 'u' followed by 3 uppercase letters and 3 digits), the chances of this occurring are slim. Additionally, there is error handling in the case that the .createNewFile() method (the method used to make the file) returns false in anyway, such as in the instance of a file already existing.
+There is a small chance that a group or user ID that is generated may not be unique, which may interfere with the smoothness of the user experience. Group files are named after their group IDs. Because the method used to create new files is the .createNewFile() method, an exception will be thrown if there is an attempt to make a file named after an already existing group ID (implying that the group ID exists). The exception handling within the code prevents this from crashing the app, but it will force the user to have to attempt to create the group again until a non-existent ID can be generated, instead of the method automatically generating a unique ID on the first attempt to create a group. 
+The good news is, due to format of these IDs (the character 'g' or 'u' followed by 3 uppercase letters and 3 digits), the chances of this occurring are slim. 
 
 
