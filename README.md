@@ -3,7 +3,7 @@
 Thin Ice! Keep Off! is a desktop application that allows students to easily manage group projects through several interfaces that outline group milestones, individual tasks, individual progress within the group, group progress, and more in order to make the completion of a group project more fluid and reduce the issues that come with lack of communication and accountability within these projects.
 In other words, it keeps you and your group off the thin ice that is close-approaching deadlines with no product.
 
-##### Key Screens
+#### Key Screens
 - **Log-in and Create Account:** Allows users to log in to an account with a username and password, or allows a user to create a new account, generating a new user ID along with it.
 - **Main Page**: Allows users to view all groups they are a part of, including the total completion of those groups and the next upcoming milestone. Includes navigation to a selected group's page, as well as the personal overview. Also provides options to join, create, or leave a create.
 - **Group Page**: Users can view the selected group member's task completion, total group completion, and group milestone's from this page. The page also allows for the addition, removal, completion, or incompletion of group milestones, and it provides navigation to the personal page or back to the main page.
@@ -17,12 +17,31 @@ All non-log-in pages provide a log-out feature from which the user can return to
 - Arlyssia Oliver
 - Ethan Esquivel
 
-## How to run the Application
-#### Requirements to Run:
+## Instructions to Run the Application
+#### Prerequesities:
+- Java Development Kit (JDK): Version 21.0.6 or higher 
+- Recommended IDE: IntelliJ IDEA with Maven support
+- Internet access on the first run to allow Maven to download the required dependencies (not required in later runs)
+- Recommended to run on a desktop
+
+#### Installation and Set-Up
+1. Clone the GitHub Repository in your desired location
+   ```git clone <repository-url>```
+2. Open the project within a project folder in IntelliJ IDEA
+3. Sync dependencies by navigating to the right-hand vertical bar, selecting the blue *m*, and then clicking the reload button in the upper left-hand corner of the newly-opened pane. Maven should automatically load the required dependencies as outlined in the *pom.xml* file.
+4. Go to *File -> Project Structure -> Project* and under the *SDK* directive, you may either: Select JDK 21 (or higher) from already existing configurations, select *Add JDK from Disk* and chose the path in which your JDK configuration is loaded, or select *Download JDK* to install the latest version.
+5. From *Run -> Edit Configurations*, in the second field titled *Main class*, select the class *Launcher*. If successful, the play button should light up green regardless of which class you are currently looking at.
+
+#### To Run
+1. In the upper right-hand area, press the now-green play button to load the application.
+2. You may either log in using the default account with `username` and `password` as the respective attributes or create a new account.
+3. Navigate throughout the app as you wish.
+Note: If you would like to join a group but do not have the group ID, look at the names of the files within *data/groups*. Group file names are always labeled with their group IDs (with the file descriptor .csv), so you may chose a group ID from the list and join from there.
+
+## UML Diagram
 
 
 ## Known Issues
 There is a small chance that a group or user ID that is generated may not be unique, which may cause some exceptions or logical errors related to file creation and writing that might interfere with the smoothness of the user experience. However, due to format of these IDs (the character 'g' or 'u' followed by 3 uppercase letters and 3 digits), the chances of this occurring are slim. Additionally, there is error handling in the case that the .createNewFile() method (the method used to make the file) returns false in anyway, such as in the instance of a file already existing.
 
-## UML Diagram
 
