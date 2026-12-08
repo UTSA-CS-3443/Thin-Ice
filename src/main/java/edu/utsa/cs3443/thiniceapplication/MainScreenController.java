@@ -129,8 +129,14 @@ public class MainScreenController {
         grid.getChildren().add(label);
         label.setStyle("-fx-font-weight: bold");
 
-        if(nextMilestone != null) grid.getChildren().add(nextMilestone);
-        else grid.getChildren().add(new Label("No new milestones."));
+        if(nextMilestone != null){
+            grid.getChildren().add(nextMilestone);
+        }
+        else{
+                Label nm = new Label("No new milestones.");
+                nm.setStyle("-fx-font-size: 10px");
+                grid.getChildren().add(nm);
+        }
 
         return grid;
     }

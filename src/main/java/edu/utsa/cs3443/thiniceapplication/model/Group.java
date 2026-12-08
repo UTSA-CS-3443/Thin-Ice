@@ -50,6 +50,8 @@ public class Group {
         milestone.markComplete();
     }
 
+    public void undoMilestone(Task milestone) { milestone.markIncomplete();}
+
     public Task getNextMilestone(){
         if(milestones.isEmpty() || milestones == null){
             return null;

@@ -273,8 +273,8 @@ public class PersonalOverviewController {
             return;
         }
 
-        currentUser.updateProfile(newName, newUsername);
-        groupManager.saveDataToFile(currentUser);
+        groupManager.updateProfile(currentUser, newName, newUsername);
+
 
         editNameTextField.clear();
         editUsernameTextField.clear();
@@ -285,7 +285,7 @@ public class PersonalOverviewController {
     @FXML
     public void taskChecked() {
         if (currentUser == null) return;
-        groupManager.saveDataToFile(currentUser);
+        groupManager.completeTask(currentUser);
         updateCompletionProgress();
         statusLabel.setText("Task status saved!");
     }
@@ -317,8 +317,7 @@ public class PersonalOverviewController {
         }
 
         Task newTask = new Task(title, description, selectedDate, false, groupID);
-        currentUser.addPersonalTask(newTask);
-        groupManager.saveDataToFile(currentUser);
+        groupManager.addTask(currentUser, newTask);
 
         newTaskTextField.clear();
         newTaskDescriptionField.clear();
@@ -343,8 +342,7 @@ public class PersonalOverviewController {
             return;
         }
 
-        currentUser.getTasks().remove(selectedTask);
-        groupManager.saveDataToFile(currentUser);
+        groupManager.removeTask(currentUser, selectedTask);
 
         refreshDisplay();
         statusLabel.setText("Task deleted!");

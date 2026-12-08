@@ -170,6 +170,57 @@ public class GroupManager {
         groups.add(group);
     }
 
+    public boolean addMilestone(Group group, Task milestone){
+        group.addMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean completeMilestone(Group group, Task milestone){
+        group.completeMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean removeMilestone(Group group, Task milestone){
+        group.removeMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean incompleteMilestone(Group group, Task milestone){
+        group.undoMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public void completeTask(Person user){
+        saveDataToFile(user);
+    }
+
+    public void addTask(Person user, Task task){
+        user.addPersonalTask(task);
+        saveDataToFile(user);
+    }
+
+    public void removeTask(Person user, Task task){
+        user.getTasks().remove(task);
+        saveDataToFile(user);
+    }
+
+    public void updateProfile(Person user, String newName, String newUsername){
+        user.updateProfile(newName, newUsername);
+        saveDataToFile(user);
+    }
+
     //method to add a member to the group and save the data to a file
     public void addMemberToGroup(Group group, Person member){
         group.addMember(member);
@@ -294,6 +345,7 @@ public class GroupManager {
 
     }
 
+
     public Group makeNewGroup(String name) {
         String gID = "g";
 
@@ -311,7 +363,7 @@ public class GroupManager {
         return new Group(gID, name);
     }
     //helper IO methods for saving person and group data
-    public void saveDataToFile(Person person){
+    private void saveDataToFile(Person person){
         try{
             String filePath = "./data/users/" + person.getUserID() + ".csv";
             File file = new File(filePath);
@@ -334,7 +386,7 @@ public class GroupManager {
         }
     }
 
-    public boolean saveDataToFile(Group group){
+    private boolean saveDataToFile(Group group){
         if(group == null) return false;
         try{
             String filePath = "./data/groups/" + group.getGroupID() + ".csv";
@@ -360,11 +412,11 @@ public class GroupManager {
     }
 
     //these will be helper methods for saving the data to the files
-    public String convertPersonToLines(Person person){
+    private String convertPersonToLines(Person person){
         return person.getUserID() + "," + person.getUsername() + "," + person.getPassword() + "," + person.getName() + "\n";
     }
 
-    public String convertTaskToLine(Task task){
+    private String convertTaskToLine(Task task){
         return task.getName()+","+task.getDescription() + "," + task.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")) +"," + task.isComplete() + "," + (task.getGroupID() == null ? "" : task.getGroupID()) + "\n";
     }
 

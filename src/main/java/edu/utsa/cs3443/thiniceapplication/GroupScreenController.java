@@ -165,10 +165,9 @@ public class GroupScreenController {
         }
 
         Task milestone = new Task(name, description, dueDate, false, group.getGroupID());
-        group.addMilestone(milestone);
 
         //save the milestone and clear the fields
-        if(manager.saveDataToFile(group)){
+        if(manager.addMilestone(group, milestone)){
             milestoneNameField.clear();
             descriptionField.clear();
             dueDatePicker.setValue(null);
@@ -198,9 +197,8 @@ public class GroupScreenController {
         Task milestone = group.getMilestones().get(index);
         boolean previousStatus = milestone.isComplete();
 
-        group.completeMilestone(milestone);
 
-        if(manager.saveDataToFile(group)){
+        if(manager.completeMilestone(group, milestone)){
             errorLabel.setText("Milestone completed and saved!");
         }
         else{
@@ -230,9 +228,8 @@ public class GroupScreenController {
         Task milestone = group.getMilestones().get(index);
         boolean previousStatus = milestone.isComplete();
 
-        milestone.markIncomplete();
 
-        if(manager.saveDataToFile(group)){
+        if(manager.incompleteMilestone(group, milestone)){
             errorLabel.setText("Milestone marked incomplete.");
         }
         else{
@@ -259,9 +256,8 @@ public class GroupScreenController {
         }
 
         Task milestone = group.getMilestones().get(index);
-        group.removeMilestone(milestone);
 
-        if(manager.saveDataToFile(group)){
+        if(manager.removeMilestone(group, milestone)){
             errorLabel.setText("Milestone removed and saved!");
         }
         else{
