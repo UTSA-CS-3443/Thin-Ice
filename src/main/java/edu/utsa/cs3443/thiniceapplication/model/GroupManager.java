@@ -315,11 +315,7 @@ public class GroupManager {
     }
 
     //this exception handling will need to be caught when registering a user
-    public void registerNewUser(String username, String password, String name) throws Exception{
-        //this will need to check if the person exists in the files
-        if(isUsernameTaken(username)){
-            throw new Exception("Username taken");
-        }
+    public void registerNewUser(String username, String password, String name){
         Person newUser = new Person(null, username, password, name);
         newUser.generateUserID();
 
@@ -423,7 +419,7 @@ public class GroupManager {
         return task.getName()+","+task.getDescription() + "," + task.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")) +"," + task.isComplete() + "," + (task.getGroupID() == null ? "" : task.getGroupID()) + "\n";
     }
 
-    public String convertGroupToLines(Group group){
+    private String convertGroupToLines(Group group){
         String members = "";
         for(int i = 0; i < group.getMembers().size(); i++){
             if(group.getMembers().get(i) == null) {
@@ -458,10 +454,6 @@ public class GroupManager {
 
         //adding the task to the person's list
         return new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items.length > 4 && !items[4].trim().isEmpty() ? items[4] : defaultGroupID);
-    }
-
-    private boolean isUsernameTaken(String username){
-        return false;
     }
 
     //getters and setters
