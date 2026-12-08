@@ -36,6 +36,7 @@ All non-log-in pages provide a log-out feature from which the user can return to
 1. In the upper right-hand area, press the now-green play button to load the application.
 2. You may either log in using the default account with `username` and `password` as the respective attributes or create a new account.
 3. Navigate throughout the app as you wish.
+
 Note: If you would like to join a group but do not have the group ID, look at the names of the files within *data/groups*. Group file names are always labeled with their group IDs (with the file descriptor .csv), so you may chose a group ID from the list and join from there.
 
 ## UML Diagram
