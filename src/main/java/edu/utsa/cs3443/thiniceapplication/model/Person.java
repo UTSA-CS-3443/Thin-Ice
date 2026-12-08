@@ -71,25 +71,25 @@ public class Person {
                 //find out if the person is real
                 if(items[1].equals(username) && items[2].equals(password)){
 
-                    //small success message for the person
-                    System.out.println("Good news, person exists");
-
                     //make them real
                     Person person = person = new Person(items[0], items[1], items[2], items[3]);
 
-                    //add all the tasks. time!
-                    //now we get the tasks
+                    // add all the tasks. time!
                     while(scnr.hasNext()){
                         line = scnr.nextLine();
-                        items = line.split(",");
+                        if(line.trim().isEmpty()) continue;
+                        items = line.split(",", -1); // use -1 to keep empty fields
 
-                        //parsing the date
+                        // parsing the date
                         String dateString = items[2];
                         DateTimeFormatter formatter = DateTimeFormatter.ofPattern("MM/dd/yyyy");
                         LocalDate date = LocalDate.parse(dateString, formatter);
 
-                        //adding the task to the person's list
-                        Task task = new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items[4]);
+                        // safely handle missing groupID if it's an older task file
+                        String groupID = (items.length > 4 && items[4] != null) ? items[4] : "";
+
+                        // adding the task to the person's list
+                        Task task = new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), groupID);
                         person.addPersonalTask(task);
                     }
 
@@ -131,6 +131,8 @@ public class Person {
                 }
             }
         }
+
+        if(totalTasks == 0) return 0;
 
         double decimalValue = (double)completeTasks/totalTasks;
 

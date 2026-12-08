@@ -1,5 +1,6 @@
 package edu.utsa.cs3443.thiniceapplication.model;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 
 public class Group {
@@ -47,6 +48,23 @@ public class Group {
 
     public void completeMilestone(Task milestone){
         milestone.markComplete();
+    }
+
+    public void undoMilestone(Task milestone) { milestone.markIncomplete();}
+
+    public Task getNextMilestone(){
+        if(milestones.isEmpty() || milestones == null){
+            return null;
+        }
+        //search for closest, next due task
+        Task mostRecentTask = milestones.get(0);
+        for(Task task : milestones){
+            if(!task.isComplete()) mostRecentTask = task;
+            if(task.getDueDate().isBefore(mostRecentTask.getDueDate())){
+                mostRecentTask = task;
+            }
+        }
+        return mostRecentTask;
     }
 
     public double calculateCompletion(){

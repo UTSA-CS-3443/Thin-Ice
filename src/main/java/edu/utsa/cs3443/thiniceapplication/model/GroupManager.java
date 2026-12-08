@@ -1,10 +1,13 @@
+/**
+ *
+ *
+ * @author Becca, Arlyssia
+ */
 package edu.utsa.cs3443.thiniceapplication.model;
 
-import javax.swing.*;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.sql.Array;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -31,35 +34,37 @@ public class GroupManager {
 
     public Group loadGroupFromFile(File file){
 
-        try{
+        try(Scanner scnr = new Scanner(file)){
             //get the specific group
-            Scanner scnr = new Scanner(file);
+            if(!scnr.hasNextLine()) return null;
             String line = scnr.nextLine();
             String[] items = line.split(",");
             Group group = new Group(items[0], items[1]);
 
             //add the users
-            line = scnr.nextLine();
+            line = scnr.hasNextLine() ? scnr.nextLine() : "";
             items = line.split(",");
             for(String uID : items) {
                 //check against the user not existing in files
+                if(uID.trim().isEmpty()) continue;
                 Person user = findUser(uID);
 
-                group.addMember(user);
+                if(user != null) group.addMember(user);
 
             }
 
             //then add the milestones
-            while(scnr.hasNext()){
+            while(scnr.hasNextLine()){
                 line = scnr.nextLine();
-                group.addMilestone(createTaskFromLine(line));
+                if(line.trim().isEmpty()) continue;
+                group.addMilestone(createTaskFromLine(line, group.getGroupID()));
             }
 
             //return the group
             return group;
 
 
-        } catch (IOException e){
+        } catch (IOException | RuntimeException e){
             System.out.println("Could not get specific group: " + e.getMessage());
         }
 
@@ -69,9 +74,7 @@ public class GroupManager {
     public Person findUser(String uID){
         uID = uID.trim();
 
-        //TODO: if the user is the current person, return the current person (something not right)
         if(currentUser != null && uID.equals(currentUser.getUserID())){
-            System.out.println("Found current user");
             return currentUser;
 
         }
@@ -105,11 +108,12 @@ public class GroupManager {
 
                     //make them real
                     Person person = new Person(items[0], items[1], items[2], items[3]);
-                    System.out.println("Found different user.");
+
                     //add all the tasks. time!
                     //now we get the tasks
-                    while (scnr.hasNext()) {
+                    while (scnr.hasNextLine()) {
                         line = scnr.nextLine();
+                        if(line.trim().isEmpty()) continue;
                         person.addPersonalTask(createTaskFromLine(line));
                     }
                     return person;
@@ -123,9 +127,10 @@ public class GroupManager {
     }
 
     public void findAllUserGroups(){
+        groups = new ArrayList<Group>();
         //if there is no user, don't try to find the group
         if(currentUser == null){
-            groups = null;
+            return;
         }
 
         //otherwise, go looking
@@ -148,8 +153,9 @@ public class GroupManager {
 
                 //then look through the files and add all the groups the user is a part of
                 for (File file : files){
+                    if(!file.isFile() || !file.getName().endsWith(".csv")) continue;
                     Group group = loadGroupFromFile(file);
-                    if(currentUser.isMemberOf(group)){
+                    if(group != null && currentUser.isMemberOf(group)){
                         addGroup(group);
                     }
                 }
@@ -165,11 +171,77 @@ public class GroupManager {
         groups.add(group);
     }
 
+    public boolean addMilestone(Group group, Task milestone){
+        group.addMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean completeMilestone(Group group, Task milestone){
+        group.completeMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean removeMilestone(Group group, Task milestone){
+        group.removeMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public boolean incompleteMilestone(Group group, Task milestone){
+        group.undoMilestone(milestone);
+        if(saveDataToFile(group)){
+            return true;
+        }
+        else return false;
+    }
+
+    public void completeTask(Person user){
+        saveDataToFile(user);
+    }
+
+    public void addTask(Person user, Task task){
+        user.addPersonalTask(task);
+        saveDataToFile(user);
+    }
+
+    public void removeTask(Person user, Task task){
+        user.getTasks().remove(task);
+        saveDataToFile(user);
+    }
+
+    public void updateProfile(Person user, String newName, String newUsername){
+        user.updateProfile(newName, newUsername);
+        saveDataToFile(user);
+    }
+
     //method to add a member to the group and save the data to a file
     public void addMemberToGroup(Group group, Person member){
         group.addMember(member);
         saveDataToFile(group);
     }
+
+    //method to remove a member and save the data back to a file
+    public void removeMemberFromGroup(Group group, Person member){
+        group.removeMember(member);
+        saveDataToFile(group);
+
+        //remove tasks associated with the group member
+        for(int i = member.getTasks().size()-1; i >= 0; i--){
+            if(member.getTasks().get(i).getGroupID().equals(group.getGroupID())){
+                member.getTasks().remove(member.getTasks().get(i));
+            }
+        }
+        saveDataToFile(member);
+    }
+
 
     public boolean doesGroupExist(String gID){
         //get the desired filename
@@ -248,13 +320,8 @@ public class GroupManager {
     }
 
     //this exception handling will need to be caught when registering a user
-    public void registerNewUser(String username, String password) throws Exception{
-        //this will need to check if the person exists in the files
-        if(isUsernameTaken(username)){
-            throw new Exception("Username taken");
-        }
-        //default new person will have their username as their name
-        Person newUser = new Person(null, username, password, username);
+    public void registerNewUser(String username, String password, String name){
+        Person newUser = new Person(null, username, password, name);
         newUser.generateUserID();
 
         //create the new file based on these details
@@ -275,6 +342,7 @@ public class GroupManager {
 
     }
 
+
     public Group makeNewGroup(String name) {
         String gID = "g";
 
@@ -291,6 +359,13 @@ public class GroupManager {
 
         return new Group(gID, name);
     }
+
+    public void createNewGroupInFiles(File groupFile, Group group) throws IOException{
+        FileWriter fw = new FileWriter(groupFile);
+        fw.write(convertGroupToLines(group));
+        fw.close();
+    }
+
     //helper IO methods for saving person and group data
     private void saveDataToFile(Person person){
         try{
@@ -315,43 +390,45 @@ public class GroupManager {
         }
     }
 
-    private void saveDataToFile(Group group){
+    private boolean saveDataToFile(Group group){
+        if(group == null) return false;
         try{
             String filePath = "./data/groups/" + group.getGroupID() + ".csv";
             File file = new File(filePath);
             if(!file.exists()){
                 throw new IOException("Group file does not exist.");
             }
-            //clear the file
-            FileWriter fw = new FileWriter(filePath);
-            fw.write("");
-
             //write the lines
-            fw.write(convertGroupToLines(group));
+            StringBuilder data = new StringBuilder(convertGroupToLines(group));
             for(Task task : group.getMilestones()){
-                fw.write(convertTaskToLine(task));
+                data.append(convertTaskToLine(task));
             }
-            fw.close();
+            try(FileWriter fw = new FileWriter(filePath)){
+                fw.write(data.toString());
+            }
+            System.out.println("Group saved successfully: " + group.getGroupID());
+            return true;
 
-        } catch(IOException e){
+        } catch(IOException | RuntimeException e){
             System.out.println("Issue writing to " + group.getGroupID() + "'s file: " + e.getMessage());
+            return false;
         }
     }
 
     //these will be helper methods for saving the data to the files
-    public String convertPersonToLines(Person person){
+    private String convertPersonToLines(Person person){
         return person.getUserID() + "," + person.getUsername() + "," + person.getPassword() + "," + person.getName() + "\n";
     }
 
-    public String convertTaskToLine(Task task){
-        return task.getName()+","+task.getDescription() + "," + task.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")) +"," + task.isComplete() + "\n";
+    private String convertTaskToLine(Task task){
+        return task.getName()+","+task.getDescription() + "," + task.getDueDate().format(DateTimeFormatter.ofPattern("MM/dd/yyyy")) +"," + task.isComplete() + "," + (task.getGroupID() == null ? "" : task.getGroupID()) + "\n";
     }
 
-    public String convertGroupToLines(Group group){
+    private String convertGroupToLines(Group group){
         String members = "";
         for(int i = 0; i < group.getMembers().size(); i++){
             if(group.getMembers().get(i) == null) {
-              continue;
+                continue;
             }
             members += (group.getMembers().get(i).getUserID());
 
@@ -367,8 +444,13 @@ public class GroupManager {
     }
 
     private Task createTaskFromLine(String line){
+        return createTaskFromLine(line, "");
+    }
+
+    private Task createTaskFromLine(String line, String defaultGroupID){
         //System.out.println(line);
-        String[] items = line.split(",");
+        String[] items = line.split(",", -1);
+        if(items.length < 4) throw new IllegalArgumentException("Invalid task data: " + line);
 
         //parsing the date
         String dateString = items[2];
@@ -376,17 +458,13 @@ public class GroupManager {
         LocalDate date = LocalDate.parse(dateString, formatter);
 
         //adding the task to the person's list
-        return new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items[4]);
-    }
-
-    private boolean isUsernameTaken(String username){
-        return false;
+        return new Task(items[0], items[1], date, Boolean.parseBoolean(items[3]), items.length > 4 && !items[4].trim().isEmpty() ? items[4] : defaultGroupID);
     }
 
     //getters and setters
     public void setCurrentGroup(Group currentGroup) {
-    this.currentGroup = currentGroup;
-}
+        this.currentGroup = currentGroup;
+    }
 
     public void setCurrentUser(Person currentUser) {
         this.currentUser = currentUser;

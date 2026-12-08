@@ -89,7 +89,7 @@ public class LoginController {
 
             // Load and show new screen
             FXMLLoader fxmlLoader = new FXMLLoader(ThinIceApplication.class.getResource("create-account.fxml"));
-            Scene scene = new Scene(fxmlLoader.load(), 800, 500);
+            Scene scene = new Scene(fxmlLoader.load(), 376, 320);
             stage.setTitle("Create Account");
             stage.setScene(scene);
             stage.show();
