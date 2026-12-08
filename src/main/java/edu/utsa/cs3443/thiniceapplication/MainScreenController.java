@@ -1,4 +1,6 @@
 /**
+ ** Controller for the main screen of the Thin Ice application, managing group
+ *  creation, joining, leaving, navigation, and session logout.
  *
  * @author Becca, Arlyssia, Milena
  */
@@ -71,7 +73,9 @@ public class MainScreenController {
     private ToggleGroup toggleGroup;
 
     /**
-     *
+     * Initializes the controller after FXML loading by retrieving the active
+     * group manager, loading the current user's groups, setting the user label,
+     * and populating group cards in the display pane.
      */
     @FXML
     public void initialize(){
@@ -110,7 +114,6 @@ public class MainScreenController {
 
         String per = String.format("%.2f" , percentage*100) + "% Complete";
 
-        //add the progress bars and stuff
         //radiobuttons to check which is selected and go to it
         RadioButton button = new RadioButton(name);
         button.setStyle("-fx-font-weight: bold;-fx-text-fill: #3f204a");
@@ -118,7 +121,7 @@ public class MainScreenController {
         button.setToggleGroup(toggleGroup);
 
 
-        //the rest of the children
+        //the rest of the children (progress bars, etc)
         ProgressBar bar = new ProgressBar(percentage);
         bar.setPrefWidth(150);
         Label label = new Label(per);
@@ -128,7 +131,6 @@ public class MainScreenController {
             if (group.getName().equals(name) && group.getNextMilestone() != null) {
                 String mile = "Up next: " + group.getNextMilestone().getName();
                 nextMilestone = new Label (mile);
-                nextMilestone.setStyle("-fx-font-size: 10px");
                 break;
             }
         }
@@ -137,20 +139,26 @@ public class MainScreenController {
         grid.getChildren().add(label);
         label.setStyle("-fx-font-weight: bold");
 
-        if(nextMilestone != null){
-            grid.getChildren().add(nextMilestone);
+        //update the next milestone label to display properly
+        if(nextMilestone == null){
+            nextMilestone = new Label("No new milestones.");
         }
-        else{
-                Label nm = new Label("No new milestones.");
-                nm.setStyle("-fx-font-size: 10px");
-                grid.getChildren().add(nm);
-        }
+
+        nextMilestone.setStyle("-fx-font-size: 10px");
+        grid.getChildren().add(nextMilestone);
 
         return grid;
     }
 
+    /**
+     * Handles creating a new group from the group name text field, creating and saving its
+     * CSV file, adding its card to the display, and navigating to the group
+     * overview screen when validation succeeds.
+     *
+     * @param event, the action event triggered by pressing the create button
+     */
     @FXML
-    void createButtonPressed(ActionEvent event) {
+    public void createButtonPressed(ActionEvent event) {
         String groupName = groupNameTextField.getText().trim();
         if(manager.doesGroupExistFromName(groupName)){
             errorLabel.setText("This group already exists!");
@@ -172,15 +180,11 @@ public class MainScreenController {
 
             //make the new group file
             try{
-                File groupFile = new File("./data/groups",(group.getGroupID() + ".csv"));
-                if(groupFile.createNewFile()){
+                if(manager.createNewGroupInFiles(group)){
                     System.out.println("Successful group creation.");
                     groupNameTextField.setText(""); //clear the group field
-
                     //add it to the front of the display, it starts at zero
                     groupsDisplay.getChildren().add(0, createUniformLayout(groupName, 0));
-
-                    manager.createNewGroupInFiles(groupFile, group);
 
                 }
                 else{
@@ -210,6 +214,13 @@ public class MainScreenController {
         }
     }
 
+    /**
+     * Handles joining an existing group using the entered group ID, adding the
+     * current user as a member, updating the display, and opening the group
+     * overview screen when validation succeeds.
+     *
+     * @param event, the action event triggered by pressing the join button
+     */
     @FXML
     public void joinButtonPressed(ActionEvent event) {
         String gID = groupIDTextField.getText().trim();
@@ -254,6 +265,13 @@ public class MainScreenController {
 
     }
 
+    /**
+     * Removes the current user from the group associated with the selected
+     * radio button, removes its card from the display, and refreshes the
+     * user's group list.
+     *
+     * @param event, the action event triggered by pressing the leave group button
+     */
     @FXML
     public void leaveButtonPressed(ActionEvent event) {
         RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
@@ -278,12 +296,12 @@ public class MainScreenController {
 
         //remove it visually from the screen
         Node cardToRemove = null;
-        for (Node node : groupsDisplay.getChildren()) {
-            if (node instanceof VBox) {
+        for (Node node : groupsDisplay.getChildren()) { //check all the nodes
+            if (node instanceof VBox) { //if we get a VBox, we are on the right track
                 VBox card = (VBox) node;
-                if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof RadioButton) {
+                if (!card.getChildren().isEmpty() && card.getChildren().get(0) instanceof RadioButton) { //if the first item in the VBox is a button, we are closer
                     RadioButton rb = (RadioButton) card.getChildren().get(0);
-                    if (rb.getText().equals(groupNameToLeave)) {
+                    if (rb.getText().equals(groupNameToLeave)) { //if the button is the group we want to leave, save that card
                         cardToRemove = card;
                         break;
                     }
@@ -292,15 +310,21 @@ public class MainScreenController {
         }
 
         if (cardToRemove != null) {
-            groupsDisplay.getChildren().remove(cardToRemove);
+            groupsDisplay.getChildren().remove(cardToRemove); //get rid of the saved card
         }
 
-        toggleGroup.selectToggle(null);
+        toggleGroup.selectToggle(null); //no more selection
         manager.findAllUserGroups();
 
         mainErrorLabel.setText("Successful removal.");
     }
 
+    /**
+     * Opens the group overview screen for the group selected in the toggle
+     * group, or displays a prompt if no group is selected.
+     *
+     * @param event, the action event triggered by pressing the go button
+     */
     @FXML
     public void goButtonPressed(ActionEvent event) {
         RadioButton toggled = (RadioButton) toggleGroup.getSelectedToggle();
@@ -331,7 +355,12 @@ public class MainScreenController {
             }
         }
     }
-
+    /**
+     * Clears the current user and session data, then returns the stage to the
+     * login screen.
+     *
+     * @param event, the action event triggered by pressing the log out button
+     */
     @FXML
     public void logOutPressed(ActionEvent event) {
         //clear all session data
@@ -355,6 +384,11 @@ public class MainScreenController {
         stage.show();
     }
 
+    /**
+     * Opens the personal overview screen for the current user.
+     *
+     * @param event, the action event triggered by pressing the personal overview button
+     */
     @FXML
     public void personalOverviewPressed(ActionEvent event) {
         try{
