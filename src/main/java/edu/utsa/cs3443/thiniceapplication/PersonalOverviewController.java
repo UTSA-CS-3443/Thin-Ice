@@ -21,6 +21,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
+/**
+ * Controls the personal overview screen for viewing and managing the current
+ * user's profile, tasks by tab, completion progress, and navigation.
+ */
 public class PersonalOverviewController {
 
     private GroupManager groupManager;
@@ -86,6 +90,10 @@ public class PersonalOverviewController {
     @FXML
     private Label statusLabel;
 
+    /**
+     * Loads the current user and manager, sets up tab change updates, and
+     * displays initial profile and task data.
+     */
     @FXML
     public void initialize() {
         groupManager = MainScreenController.getManager();
@@ -109,6 +117,10 @@ public class PersonalOverviewController {
         refreshDisplay();
     }
 
+    /**
+     * Updates profile labels, rebuilds General and group task tabs, restores
+     * tab selection when possible, and refreshes progress bars.
+     */
     private void refreshDisplay() {
         nameLabel.setText(currentUser.getName());
         usernameLabel.setText("@" + currentUser.getUsername());
@@ -165,6 +177,15 @@ public class PersonalOverviewController {
         updateCompletionProgress();
     }
 
+    /**
+     * Creates a task tab with a due-date-sorted list and checkboxes that update
+     * and save task completion.
+     *
+     * @param tabTitle title shown on the tab
+     * @param tasks    tasks to list in the tab
+     * @param group    group tied to the tab, or {@code null} for General
+     * @return the created tab
+     */
     private Tab createGroupTaskTab(String tabTitle, ArrayList<Task> tasks, Group group) {
         ListView<Task> listView = new ListView<>();
         listView.setPrefHeight(290);
@@ -207,6 +228,10 @@ public class PersonalOverviewController {
         return tab;
     }
 
+    /**
+     * Updates the total progress bar and the progress bar and title for the
+     * active tab.
+     */
     private void updateCompletionProgress() {
         ArrayList<Task> allTasks = currentUser.getTasks();
 
@@ -251,6 +276,10 @@ public class PersonalOverviewController {
         groupPercentageLabel.setText(groupPercent + "%");
     }
 
+    /**
+     * Updates the user's name and/or username, saves to file, clears input
+     * fields, and refreshes the screen.
+     */
     @FXML
     public void editUserButtonPressed() {
         if (currentUser == null) return;
@@ -277,6 +306,10 @@ public class PersonalOverviewController {
         refreshDisplay();
     }
 
+    /**
+     * Saves task changes to file, updates progress bars, and shows a status
+     * message.
+     */
     @FXML
     public void taskChecked() {
         if (currentUser == null) return;
@@ -285,6 +318,10 @@ public class PersonalOverviewController {
         statusLabel.setText("Task status saved!");
     }
 
+    /**
+     * Adds a new task for the active tab, saves to file, resets input fields,
+     * and refreshes the display.
+     */
     @FXML
     public void addTaskPressed() {
         if (currentUser == null) return;
@@ -323,6 +360,10 @@ public class PersonalOverviewController {
         refreshDisplay();
     }
 
+    /**
+     * Deletes the selected task from the active tab, saves to file, and
+     * refreshes the display.
+     */
     @FXML
     public void deleteTaskPressed() {
         if (currentUser == null) return;
@@ -345,6 +386,11 @@ public class PersonalOverviewController {
         statusLabel.setText("Task deleted!");
     }
 
+    /**
+     * Opens the group overview screen if a current group is available.
+     *
+     * @param event button click event
+     */
     @FXML
     public void backButtonPressed(ActionEvent event) {
         try {
@@ -367,6 +413,11 @@ public class PersonalOverviewController {
         }
     }
 
+    /**
+     * Opens the main screen.
+     *
+     * @param event button click event
+     */
     @FXML
     public void mainScreenButtonPressed(ActionEvent event) {
         try {
@@ -385,6 +436,11 @@ public class PersonalOverviewController {
         }
     }
 
+    /**
+     * Clears session and user data and returns to the login screen.
+     *
+     * @param event button click event
+     */
     @FXML
     public void logOutButtonPressed(ActionEvent event) {
         LoginController.setCurrentUser(null);
