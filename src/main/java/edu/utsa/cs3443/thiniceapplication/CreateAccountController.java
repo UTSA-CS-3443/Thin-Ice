@@ -14,9 +14,13 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
+/**
+ * Handles the create-account screen for Thin Ice.
+ * Checks sign-up inputs, sends new account info to GroupManager,
+ * and switches screens.
+ */
 public class CreateAccountController {
 
-    // Shared GroupManager across screens
     private static GroupManager groupManager;
 
     @FXML
@@ -37,7 +41,9 @@ public class CreateAccountController {
     @FXML
     private Button backButton;
 
-    // Grab existing manager when screen opens
+    /**
+     * Sets up the shared GroupManager when the create-account screen opens.
+     */
     @FXML
     public void initialize() {
         groupManager = LoginController.getManager();
@@ -47,23 +53,28 @@ public class CreateAccountController {
         }
     }
 
-    // Register user and go back to login
+    /**
+     * Checks the sign-up fields, creates the account through GroupManager,
+     * and opens the main screen if it works.
+     *
+     * @param event action event from pressing the create account button
+     */
     @FXML
     public void createAccountButtonPressed(ActionEvent event) {
         String name = nameTextField.getText().trim();
         String username = usernameTextField.getText().trim();
         String password = passwordTextField.getText().trim();
 
-        // Stop if any box is blank, contains commas, or has a bad length
         if (name.isEmpty() || username.isEmpty() || password.isEmpty()) {
             errorLabel.setText("ERROR: One or more fields are empty.");
             return;
-        }
-        else if(password.length() < 6){
+        } else if (username.contains(" ")) {
+            errorLabel.setText("ERROR: Username cannot contain spaces.");
+            return;
+        } else if (password.length() < 6) {
             errorLabel.setText("ERROR: Insufficient password length. Should be 6 or more characters.");
             return;
-        }
-        else if(name.contains(",") || username.contains(",") || password.contains(",")){
+        } else if (name.contains(",") || username.contains(",") || password.contains(",")) {
             errorLabel.setText("ERROR: Fields cannot contain a comma.");
             return;
         }
@@ -74,27 +85,33 @@ public class CreateAccountController {
         }
 
         try {
-            // Create account file and set name if entered
             groupManager.registerNewUser(username, password, name);
-            if (groupManager.getCurrentUser() != null) {
-                groupManager.getCurrentUser().setName(name);
-            }
-
-
             LoginController.setCurrentUser(groupManager.getCurrentUser());
-            switchScene(event, "main-screen.fxml", "Log In", 800, 500);
+            switchScene(event, "main-screen.fxml", "Main View", 800, 500);
         } catch (Exception e) {
             errorLabel.setText("ERROR: " + e.getMessage());
         }
     }
 
-    // Return to login screen without creating account
+    /**
+     * Goes back to the login screen without making an account.
+     *
+     * @param event action event from pressing the back button
+     */
     @FXML
     public void backButtonPressed(ActionEvent event) {
         switchScene(event, "login-screen.fxml", "Log In", 376, 281);
     }
 
-    // Switch active JavaFX scene
+    /**
+     * Loads a new FXML screen into the current window.
+     *
+     * @param event    action event from the button pressed
+     * @param fxmlFile name of the FXML file to load
+     * @param title    title for the window
+     * @param width    width of the new scene
+     * @param height   height of the new scene
+     */
     private void switchScene(ActionEvent event, String fxmlFile, String title, double width, double height) {
         try {
             Node node = (Node) event.getSource();
@@ -111,10 +128,20 @@ public class CreateAccountController {
         }
     }
 
+    /**
+     * Returns the shared GroupManager.
+     *
+     * @return the shared GroupManager
+     */
     public static GroupManager getGroupManager() {
         return groupManager;
     }
 
+    /**
+     * Updates the shared GroupManager.
+     *
+     * @param manager the GroupManager to use
+     */
     public static void setGroupManager(GroupManager manager) {
         groupManager = manager;
     }
