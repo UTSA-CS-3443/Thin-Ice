@@ -1,16 +1,15 @@
-
-package edu.utsa.cs3443.thiniceapplication.model;
-
-import java.time.LocalDate;
-import java.util.ArrayList;
-
 /**
  * Represents a group in the Thin Ice application.
  * Each group has members, a group leader, and milestones
  * that can be tracked for completion.
  *
- * @author Lyssa
+ * @author Lyssa, Becca
  */
+package edu.utsa.cs3443.thiniceapplication.model;
+
+import java.time.LocalDate;
+import java.util.ArrayList;
+
 public class Group {
     private String groupID;
     private String name;

@@ -1,4 +1,10 @@
-
+/**
+ * Controls the Group Screen of the Thin Ice application.
+ * Displays group information, member progress, and milestones.
+ * Handles user actions related to managing group milestones.
+ *
+ * @author Lyssa, Becca
+ */
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.Group;
@@ -25,13 +31,6 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.Comparator;
 
-/**
- * Controls the Group Screen of the Thin Ice application.
- * Displays group information, member progress, and milestones.
- * Handles user actions related to managing group milestones.
- *
- * @author Lyssa
- */
 public class GroupScreenController {
 
     private GroupManager manager;
