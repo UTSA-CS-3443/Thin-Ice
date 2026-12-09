@@ -40,7 +40,7 @@ All non-log-in pages provide a log-out feature from which the user can return to
 Note: If you would like to join a group but do not have the group ID, look at the names of the files within *data/groups*. Group file names are always labeled with their group IDs (with the file descriptor .csv), so you may chose a group ID from the list and join from there.
 
 ## UML Diagram
-
+![UML Image](https://drive.google.com/file/d/1Lfnp7XlxFG2xRWmFSNohpjMrEW1NAzFt/view?usp=sharing)
 
 ## Known Issues
 There is a small chance that a group or user ID that is generated may not be unique, which may interfere with the smoothness of the user experience. Group files are named after their group IDs, as are user files with their user IDs. Because the method used to create new files is the .createNewFile() method, an exception will be thrown if there is an attempt to make a file named after an already existing ID (implying that the ID exists). The exception handling within the code prevents this from crashing the app, but it will force the user to have to attempt to create the user or group again until a non-existent ID can be generated, instead of the method automatically generating a unique ID on the first creation attempt.
