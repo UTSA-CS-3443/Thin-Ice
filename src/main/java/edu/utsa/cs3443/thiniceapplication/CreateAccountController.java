@@ -1,3 +1,11 @@
+/**
+ * Handles the create-account screen for Thin Ice.
+ * Checks sign-up inputs, sends new account info to GroupManager,
+ * and switches screens.
+ *
+ * @authors Ethan, Becca
+ */
+
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.GroupManager;
@@ -14,11 +22,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Handles the create-account screen for Thin Ice.
- * Checks sign-up inputs, sends new account info to GroupManager,
- * and switches screens.
- */
 public class CreateAccountController {
 
     private static GroupManager groupManager;

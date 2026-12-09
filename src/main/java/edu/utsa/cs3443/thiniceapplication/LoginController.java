@@ -1,3 +1,11 @@
+/**
+ * Handles the login screen for Thin Ice.
+ * Checks login info, keeps track of who is logged in, and opens the
+ * main screen or create-account screen.
+ *
+ * @authors Ethan, Becca
+ */
+
 package edu.utsa.cs3443.thiniceapplication;
 
 import edu.utsa.cs3443.thiniceapplication.model.GroupManager;
@@ -15,11 +23,6 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 
-/**
- * Handles the login screen for Thin Ice.
- * Checks login info, keeps track of who is logged in, and opens the
- * main screen or create-account screen.
- */
 public class LoginController {
 
     @FXML

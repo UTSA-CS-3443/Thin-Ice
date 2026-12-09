@@ -3,7 +3,7 @@
  * Each group has members, a group leader, and milestones
  * that can be tracked for completion.
  *
- * @author Lyssa, Becca
+ * @authors Lyssa, Becca
  */
 package edu.utsa.cs3443.thiniceapplication.model;
 

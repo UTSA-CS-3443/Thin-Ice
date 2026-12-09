@@ -3,7 +3,7 @@
  * Displays group information, member progress, and milestones.
  * Handles user actions related to managing group milestones.
  *
- * @author Lyssa, Becca
+ * @authors Lyssa, Becca
  */
 package edu.utsa.cs3443.thiniceapplication;
 
