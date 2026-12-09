@@ -30,7 +30,7 @@ public class MainScreenController {
 
     //attributes
     //this is going to be the attribute referenced through the other screens
-    private static GroupManager manager;
+    private GroupManager manager;
 
     @FXML
     private Label mainErrorLabel;
